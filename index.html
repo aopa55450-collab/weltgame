@@ -16,7 +16,6 @@
     }
     .settings-btn.hidden { display: none !important; }
 
-    /* ===== МЕНЮ ===== */
     .menu {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       min-height: 100vh; width: 100%; animation: fadeIn 0.8s ease-out;
@@ -33,7 +32,6 @@
     }
     .btn:hover { transform: translateY(-4px); border-color: rgba(110, 165, 255, 0.6); background: rgba(16, 22, 44, 0.9); }
 
-    /* ===== ГАРАЖ ===== */
     .garage {
       display: none; flex-direction: column; align-items: center; gap: 2rem;
       min-height: 100vh; width: 100%; padding: 5rem 2rem 2rem; animation: fadeIn 0.8s ease-out;
@@ -60,7 +58,6 @@
       border-radius: 8px; color: #dfe5ee; font-weight: 700; font-size: 1rem; cursor: pointer; z-index: 100;
     }
 
-    /* ===== ИГРА ===== */
     .game-layout { display: none; width: 100vw; height: 100vh; }
     .game-layout.active { display: flex; }
     .game-main { flex: 1; position: relative; overflow: hidden; background: #05070d; }
@@ -89,7 +86,6 @@
     .crash-text { font-size: 22px; font-weight: 800; color: #ff4757; }
     .restart-btn { background: #ff4757; color: #fff; border: none; border-radius: 999px; padding: 12px 28px; font-size: 16px; font-weight: 700; cursor: pointer; }
 
-    /* ===== БОКОВАЯ ПАНЕЛЬ (ТОЛЬКО ПК) ===== */
     .side-panel {
       width: 220px; min-width: 220px; height: 100vh;
       background: rgba(10, 14, 28, 0.85);
@@ -127,7 +123,6 @@
     .controls-hint { font-size: 10px; color: #6a7385; line-height: 1.5; }
     .controls-hint kbd { display: inline-block; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 3px; padding: 1px 5px; font-family: monospace; font-size: 10px; color: #cbd5e1; }
 
-    /* ===== МОБИЛЬНЫЕ КНОПКИ ===== */
     .mobile-controls {
       display: none;
       position: fixed;
@@ -159,7 +154,6 @@
     .mobile-btn.brake { background: rgba(231, 76, 60, 0.4); border-color: #e74c3c; }
     .mobile-btn.brake.pressed { background: rgba(231, 76, 60, 0.85); }
 
-    /* ТРЮКИ — СПРАВА СВЕРХУ */
     .mobile-tricks-bar {
       display: none;
       position: fixed;
@@ -194,7 +188,6 @@
     .mobile-trick-btn-small:active { transform: scale(0.9); }
     .mobile-trick-btn-small:disabled { opacity: 0.3; }
 
-    /* Кнопка паузы для телефона */
     .mobile-pause-btn {
       display: none;
       position: fixed;
@@ -210,7 +203,6 @@
     }
     body.game-active.touch-mode .mobile-pause-btn { display: flex; }
 
-    /* ТЕЛЕМЕТРИЯ — СВЕРХУ (слева, рядом с паузой) */
     .mini-telemetry {
       display: none;
       position: fixed;
@@ -281,6 +273,13 @@
           <p class="vehicle-card__speed">Макс. скорость: 125 км/ч</p>
         </div>
       </div>
+      <div class="vehicle-card" data-vehicle="2">
+        <div class="vehicle-card__image-wrap"><img src="surron.png" alt="Surron" class="vehicle-card__image"></div>
+        <div class="vehicle-card__info">
+          <h3 class="vehicle-card__name">Surron Ultra Bee</h3>
+          <p class="vehicle-card__speed">Макс. скорость: 85 км/ч</p>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -342,17 +341,14 @@
     </aside>
   </div>
 
-  <!-- МОБИЛЬНЫЙ ИНТЕРФЕЙС -->
   <button class="mobile-pause-btn" id="mobilePauseBtn">❚❚</button>
 
-  <!-- Телеметрия сверху слева -->
   <div class="mini-telemetry" id="miniTelemetry">
     <span id="miniSpeed">0.0 км/ч</span>
     <span id="miniAngle">0°</span>
     <span id="miniBridge">420м</span>
   </div>
 
-  <!-- Трюки справа сверху -->
   <div class="mobile-tricks-bar" id="mobileTricksBar">
     <button class="mobile-trick-btn-small active" data-mode="none"><span class="num">1</span>—</button>
     <button class="mobile-trick-btn-small" data-mode="wheelie"><span class="num">2</span>Вил</button>
@@ -387,13 +383,15 @@
         minStuntSpeed:10, liftLow:68, liftHigh:125, brakeDrop:185, allowManual:true },
       { id:'yz450', name:'🏍 Yamaha YZ450', type:'moto',
         maxSpeedFlat:125, maxSpeedDownhill:142, accelRate:44.0,
-        minStuntSpeed:15, liftLow:82, liftHigh:148, brakeDrop:215, allowManual:false }
+        minStuntSpeed:15, liftLow:82, liftHigh:148, brakeDrop:215, allowManual:false },
+      { id:'surron', name:'⚡ Surron Ultra Bee', type:'moto',
+        maxSpeedFlat:85, maxSpeedDownhill:100, accelRate:50.0,
+        minStuntSpeed:12, liftLow:80, liftHigh:145, brakeDrop:200, allowManual:false }
     ];
 
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
 
-    // ===== ВЫСОКОЕ КАЧЕСТВО ОТРИСОВКИ =====
     const BASE_W = 960, BASE_H = 600;
     let dpr = window.devicePixelRatio || 1;
     let scale = 1, offsetX = 0, offsetY = 0;
@@ -403,10 +401,8 @@
       dpr = window.devicePixelRatio || 1;
       const w = canvas.clientWidth || window.innerWidth;
       const h = canvas.clientHeight || window.innerHeight;
-      // Реальное разрешение = размер экрана × DPR (для чёткости на Retina/телефонах)
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
-      // Масштаб для вписывания сцены 960x600 в экран
       scale = Math.min(w / BASE_W, h / BASE_H) * dpr;
       offsetX = (canvas.width - BASE_W * scale) / 2;
       offsetY = (canvas.height - BASE_H * scale) / 2;
@@ -626,113 +622,386 @@
       });
     }
 
-    function drawWheel(x,y,radius,isMoto) {
+    function drawWheel(x,y,radius,isMoto,isSurron) {
       ctx.save(); ctx.translate(x,y); ctx.rotate(wheelRotation);
-      ctx.beginPath(); ctx.arc(0,0,radius,0,Math.PI*2); ctx.strokeStyle='#090a0d'; ctx.lineWidth=isMoto?11:8; ctx.stroke();
-      ctx.beginPath(); ctx.arc(0,0,radius-5,0,Math.PI*2); ctx.strokeStyle=isMoto?'#38bdf8':'#334155'; ctx.lineWidth=2.5; ctx.stroke();
-      ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1.2;
-      for (let i=0;i<6;i++) { const a=(i*Math.PI)/3; ctx.beginPath(); ctx.moveTo(Math.cos(a)*-(radius-6),Math.sin(a)*-(radius-6)); ctx.lineTo(Math.cos(a)*(radius-6),Math.sin(a)*(radius-6)); ctx.stroke(); }
-      ctx.beginPath(); ctx.arc(0,0,11,0,Math.PI*2); ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=2; ctx.stroke();
+      // Шина
+      ctx.beginPath(); ctx.arc(0,0,radius,0,Math.PI*2);
+      ctx.fillStyle = '#0a0a0a';
+      ctx.fill();
+      // Протектор (шипы для эндуро)
+      if (isSurron) {
+        ctx.fillStyle = '#1a1a1a';
+        for (let i = 0; i < 32; i++) {
+          const a = (i / 32) * Math.PI * 2;
+          const px = Math.cos(a) * (radius - 2);
+          const py = Math.sin(a) * (radius - 2);
+          ctx.beginPath();
+          ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      // Обод
+      ctx.beginPath(); ctx.arc(0,0,radius-5,0,Math.PI*2);
+      ctx.strokeStyle = isMoto ? (isSurron ? '#c9a227' : '#38bdf8') : '#334155';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      // Спицы
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.2;
+      const spokes = isSurron ? 28 : 6;
+      if (isSurron) {
+        // Тонкие спицы как на эндуро
+        for (let i = 0; i < spokes; i++) {
+          const a = (i / spokes) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * 6, Math.sin(a) * 6);
+          ctx.lineTo(Math.cos(a) * (radius - 6), Math.sin(a) * (radius - 6));
+          ctx.stroke();
+        }
+      } else {
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * -(radius - 6), Math.sin(a) * -(radius - 6));
+          ctx.lineTo(Math.cos(a) * (radius - 6), Math.sin(a) * (radius - 6));
+          ctx.stroke();
+        }
+      }
+      // Тормозной диск
+      ctx.beginPath(); ctx.arc(0,0,11,0,Math.PI*2);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Втулка
+      ctx.beginPath(); ctx.arc(0,0,5,0,Math.PI*2);
+      ctx.fillStyle = '#222';
+      ctx.fill();
       ctx.restore();
+    }
+
+    // ===== ОТРИСОВКА SURRON ULTRA BEE =====
+    function drawSurron(cx, cy) {
+      const s = 1.1;
+      const rearX = -65 * s;
+      const frontX = 65 * s;
+      const wheelR = 34 * s;
+
+      // Колёса (толстые, эндуро)
+      drawWheel(rearX, 0, wheelR, true, true);
+      drawWheel(frontX, 0, wheelR, true, true);
+
+      // ===== ЦЕПЬ (от мотора к заднему колесу) =====
+      ctx.strokeStyle = '#8a7a3a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(10*s, -10*s);
+      ctx.lineTo(rearX + 12, -5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(10*s, -4*s);
+      ctx.lineTo(rearX + 12, 3);
+      ctx.stroke();
+
+      // ===== ЗАДНИЙ МАЯТНИК =====
+      ctx.strokeStyle = '#0a0a0a';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(5*s, -15*s);
+      ctx.lineTo(rearX, 0);
+      ctx.stroke();
+
+      // ===== ЭЛЕКТРОМОТОР (большой круг в центре) =====
+      ctx.fillStyle = '#1a1a1a';
+      ctx.beginPath();
+      ctx.arc(5*s, -15*s, 18*s, 0, Math.PI*2);
+      ctx.fill();
+      // Корпус мотора
+      ctx.strokeStyle = '#2a2a2a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(5*s, -15*s, 18*s, 0, Math.PI*2);
+      ctx.stroke();
+      // Жёлтый акцент на моторе
+      ctx.fillStyle = '#ffd700';
+      ctx.beginPath();
+      ctx.arc(5*s, -15*s, 8*s, 0, Math.PI*2);
+      ctx.fill();
+      // Центр мотора
+      ctx.fillStyle = '#0a0a0a';
+      ctx.beginPath();
+      ctx.arc(5*s, -15*s, 4*s, 0, Math.PI*2);
+      ctx.fill();
+
+      // ===== БАТАРЕЯ (прямоугольник с жёлтыми вставками) =====
+      ctx.fillStyle = '#0a0a0a';
+      ctx.beginPath();
+      ctx.roundRect(-20*s, -55*s, 55*s, 30*s, 4);
+      ctx.fill();
+      // Жёлтые геометрические вставки (как на фото)
+      ctx.fillStyle = '#ffd700';
+      // Большой треугольник
+      ctx.beginPath();
+      ctx.moveTo(-10*s, -52*s);
+      ctx.lineTo(15*s, -52*s);
+      ctx.lineTo(5*s, -30*s);
+      ctx.closePath();
+      ctx.fill();
+      // Маленький треугольник
+      ctx.beginPath();
+      ctx.moveTo(18*s, -52*s);
+      ctx.lineTo(32*s, -52*s);
+      ctx.lineTo(25*s, -35*s);
+      ctx.closePath();
+      ctx.fill();
+      // Полоса
+      ctx.fillRect(-18*s, -38*s, 12*s, 4*s);
+
+      // ===== РАМА (чёрная, угловатая) =====
+      ctx.strokeStyle = '#0a0a0a';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      // Верхняя труба
+      ctx.beginPath();
+      ctx.moveTo(-25*s, -50*s);
+      ctx.lineTo(25*s, -55*s);
+      ctx.stroke();
+      // Подседельная
+      ctx.beginPath();
+      ctx.moveTo(-15*s, -50*s);
+      ctx.lineTo(-30*s, -20*s);
+      ctx.stroke();
+      // Нижняя
+      ctx.beginPath();
+      ctx.moveTo(-20*s, -25*s);
+      ctx.lineTo(10*s, -20*s);
+      ctx.stroke();
+
+      // ===== ЗОЛОТАЯ ВИЛКА =====
+      ctx.strokeStyle = '#c9a227';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(25*s, -55*s);
+      ctx.lineTo(45*s, -20*s);
+      ctx.stroke();
+      // Блик на вилке
+      ctx.strokeStyle = '#e8c850';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(27*s, -53*s);
+      ctx.lineTo(43*s, -22*s);
+      ctx.stroke();
+      // Нижняя часть вилки (чёрная)
+      ctx.strokeStyle = '#1a1a1a';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(45*s, -20*s);
+      ctx.lineTo(frontX, 0);
+      ctx.stroke();
+
+      // ===== ПЕРЕДНЕЕ КРЫЛО (острое, торчит вперёд) =====
+      ctx.fillStyle = '#0a0a0a';
+      ctx.beginPath();
+      ctx.moveTo(frontX - 25*s, -25*s);
+      ctx.quadraticCurveTo(frontX - 5*s, -60*s, frontX + 15*s, -65*s);
+      ctx.quadraticCurveTo(frontX + 30*s, -60*s, frontX + 35*s, -30*s);
+      ctx.quadraticCurveTo(frontX + 20*s, -35*s, frontX + 5*s, -38*s);
+      ctx.quadraticCurveTo(frontX - 15*s, -35*s, frontX - 25*s, -25*s);
+      ctx.closePath();
+      ctx.fill();
+      // Жёлтый акцент на крыле
+      ctx.fillStyle = '#ffd700';
+      ctx.beginPath();
+      ctx.moveTo(frontX + 5*s, -55*s);
+      ctx.lineTo(frontX + 15*s, -55*s);
+      ctx.lineTo(frontX + 12*s, -45*s);
+      ctx.closePath();
+      ctx.fill();
+
+      // ===== ЗАДНЕЕ КРЫЛО (острое, торчит назад) =====
+      ctx.fillStyle = '#0a0a0a';
+      ctx.beginPath();
+      ctx.moveTo(rearX - 30*s, -20*s);
+      ctx.quadraticCurveTo(rearX - 15*s, -45*s, -5*s, -50*s);
+      ctx.lineTo(-5*s, -42*s);
+      ctx.quadraticCurveTo(rearX - 15*s, -40*s, rearX - 25*s, -18*s);
+      ctx.closePath();
+      ctx.fill();
+
+      // ===== СИДЕНЬЕ (высокое, чёрное) =====
+      ctx.fillStyle = '#1a1a1a';
+      ctx.beginPath();
+      ctx.moveTo(-35*s, -55*s);
+      ctx.quadraticCurveTo(-10*s, -62*s, 10*s, -58*s);
+      ctx.lineTo(12*s, -50*s);
+      ctx.quadraticCurveTo(-10*s, -52*s, -33*s, -48*s);
+      ctx.closePath();
+      ctx.fill();
+
+      // ===== РУЛЬ (высокий, кроссовый) =====
+      ctx.strokeStyle = '#0a0a0a';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(25*s, -55*s);
+      ctx.lineTo(28*s, -75*s);
+      ctx.stroke();
+      // Перекладина
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(15*s, -77*s);
+      ctx.lineTo(42*s, -77*s);
+      ctx.stroke();
+      // Грипсы
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(12*s, -80*s, 8*s, 7*s);
+      ctx.fillRect(40*s, -80*s, 8*s, 7*s);
+      // Зеркало/приборка
+      ctx.fillStyle = '#2a2a2a';
+      ctx.fillRect(22*s, -82*s, 12*s, 6*s);
+
+      // ===== ПЕДАЛИ/ПОДНОЖКИ =====
+      ctx.fillStyle = '#222';
+      ctx.fillRect(-20*s, -8*s, 10*s, 4*s);
+      ctx.fillRect(15*s, -8*s, 10*s, 4*s);
+    }
+
+    // ===== ОТРИСОВКА YAMAHA =====
+    function drawYamaha() {
+      const s = 1.05;
+      const rearX = 0;
+      const frontX = 120 * s;
+      const wheelR = 32 * s;
+
+      drawWheel(rearX, 0, wheelR, true, false);
+      drawWheel(frontX, 0, wheelR, true, false);
+
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(52, -8); ctx.lineTo(92, -62); ctx.stroke();
+      ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.roundRect(45, -36, 34, 28, 5); ctx.fill();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(74, -26); ctx.lineTo(18, -46); ctx.stroke();
+      ctx.fillStyle = '#1d4ed8';
+      ctx.beginPath(); ctx.moveTo(12, -52); ctx.lineTo(88, -66); ctx.lineTo(96, -46); ctx.lineTo(35, -44); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath(); ctx.moveTo(96, -62); ctx.lineTo(132, -52); ctx.lineTo(96, -54); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#eab308'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(94, -70); ctx.lineTo(frontX, 0); ctx.stroke();
+      ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.roundRect(22, -64, 48, 9, 4); ctx.fill();
+    }
+
+    // ===== ОТРИСОВКА ВЕЛОСИПЕДА =====
+    function drawBike() {
+      const s = 1.1;
+      const rearX = 0;
+      const frontX = 110 * s;
+      const wheelR = 33 * s;
+
+      drawWheel(rearX, 0, wheelR, false, false);
+      drawWheel(frontX, 0, wheelR, false, false);
+
+      ctx.strokeStyle = '#0d0f12'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(48, -2); ctx.lineTo(35, -58); ctx.closePath(); ctx.stroke();
+      ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(48, -2); ctx.lineTo(96, -54); ctx.lineTo(35, -58); ctx.stroke();
+      ctx.strokeStyle = '#181b20'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(94, -66); ctx.lineTo(frontX, 0); ctx.stroke();
+      ctx.fillStyle = '#090a0d'; ctx.beginPath(); ctx.roundRect(20, -72, 26, 7, 3); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(48, -2, 8, 0, Math.PI * 2); ctx.fill();
     }
 
     function drawBikeAndRider() {
       const v = VEHICLES[vehicleIdx];
-      const isMoto = v.type==='moto';
       const bikeX = viewW * 0.24;
       const roadProf = getRoadProfile(distance);
-      const wheelRadius = isMoto ? 31 : 33;
-      const pivotY = 385 + roadProf.yOffset - wheelRadius;
+      const pivotY = 385 + roadProf.yOffset - (v.type === 'moto' ? 31 : 33);
 
       if (wheelieAngle > 3) {
-        ctx.save(); ctx.translate(bikeX,pivotY);
-        const startRad=(roadProf.slopeDeg*Math.PI)/180, endRad=((roadProf.slopeDeg-wheelieAngle)*Math.PI)/180;
-        ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,115,endRad,startRad); ctx.closePath();
-        ctx.fillStyle='rgba(148,163,184,0.16)'; ctx.fill();
-        ctx.fillStyle='rgba(30,41,59,0.88)'; ctx.beginPath(); ctx.roundRect(122,-48,52,26,6); ctx.fill();
-        ctx.fillStyle='#f8fafc'; ctx.font='bold 13px system-ui'; ctx.fillText(Math.round(wheelieAngle)+'°',134,-30);
+        ctx.save(); ctx.translate(bikeX, pivotY);
+        const startRad = (roadProf.slopeDeg * Math.PI) / 180;
+        const endRad = ((roadProf.slopeDeg - wheelieAngle) * Math.PI) / 180;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 115, endRad, startRad); ctx.closePath();
+        ctx.fillStyle = 'rgba(148,163,184,0.16)'; ctx.fill();
+        ctx.fillStyle = 'rgba(30,41,59,0.88)'; ctx.beginPath(); ctx.roundRect(122, -48, 52, 26, 6); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13px system-ui'; ctx.fillText(Math.round(wheelieAngle) + '°', 134, -30);
         ctx.restore();
       }
 
-      ctx.save(); ctx.translate(bikeX,pivotY);
-      const totalTiltRad = ((roadProf.slopeDeg - wheelieAngle)*Math.PI)/180;
+      ctx.save(); ctx.translate(bikeX, pivotY);
+      const totalTiltRad = ((roadProf.slopeDeg - wheelieAngle) * Math.PI) / 180;
       ctx.rotate(totalTiltRad);
-      const wheelbase = isMoto ? 128 : 122;
-      drawWheel(0,0,wheelRadius,isMoto); drawWheel(wheelbase,0,wheelRadius,isMoto);
 
-      if (!isMoto) {
-        ctx.strokeStyle='#0d0f12'; ctx.lineWidth=6; ctx.lineCap='round';
-        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(48,-2); ctx.lineTo(35,-58); ctx.closePath(); ctx.stroke();
-        ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(48,-2); ctx.lineTo(96,-54); ctx.lineTo(35,-58); ctx.stroke();
-        ctx.strokeStyle='#181b20'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(94,-66); ctx.lineTo(wheelbase,0); ctx.stroke();
-        ctx.fillStyle='#090a0d'; ctx.beginPath(); ctx.roundRect(20,-72,26,7,3); ctx.fill();
-        ctx.fillStyle='#1e293b'; ctx.beginPath(); ctx.arc(48,-2,8,0,Math.PI*2); ctx.fill();
+      // Рисуем транспорт в зависимости от типа
+      if (v.id === 'surron') {
+        drawSurron();
+      } else if (!v.type === 'moto') {
+        drawBike();
       } else {
-        ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(52,-8); ctx.lineTo(92,-62); ctx.stroke();
-        ctx.fillStyle='#334155'; ctx.beginPath(); ctx.roundRect(45,-36,34,28,5); ctx.fill();
-        ctx.strokeStyle='#94a3b8'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(74,-26); ctx.lineTo(18,-46); ctx.stroke();
-        ctx.fillStyle='#1d4ed8'; ctx.beginPath(); ctx.moveTo(12,-52); ctx.lineTo(88,-66); ctx.lineTo(96,-46); ctx.lineTo(35,-44); ctx.closePath(); ctx.fill();
-        ctx.fillStyle='#2563eb'; ctx.beginPath(); ctx.moveTo(96,-62); ctx.lineTo(132,-52); ctx.lineTo(96,-54); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle='#eab308'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(94,-70); ctx.lineTo(wheelbase,0); ctx.stroke();
-        ctx.fillStyle='#1e3a8a'; ctx.beginPath(); ctx.roundRect(22,-64,48,9,4); ctx.fill();
+        drawYamaha();
       }
 
-      const hipX = mode==='manual' ? 22 : (mode==='flamingo' ? 28 : 34);
+      // ===== РАЙДЕР =====
+      const isSurron = v.id === 'surron';
+      const isMoto = v.type === 'moto';
+      const hipX = mode === 'manual' ? 22 : (mode === 'flamingo' ? 28 : 34);
       const hipY = isMoto ? -66 : -74;
-      const leanBack = mode==='manual' ? 16 : (mode==='handrag' ? 20 : 6);
+      // На Surron райдер сидит чуть более наклонённо вперёд
+      const leanBack = mode === 'manual' ? 16 : (mode === 'handrag' ? 20 : (isSurron ? 2 : 6));
       const shoulderX = hipX + 26 - leanBack;
       const shoulderY = hipY - 38;
-      const barX = 94, barY = isMoto ? -74 : -70;
+      const barX = isSurron ? 98 : 94;
+      const barY = isSurron ? -78 : (isMoto ? -74 : -70);
 
-      ctx.strokeStyle='#1e293b'; ctx.lineWidth=9; ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 
-      if (mode==='flamingo') {
-        ctx.beginPath(); ctx.moveTo(hipX,hipY); ctx.lineTo(hipX+14,hipY-12); ctx.lineTo(34,isMoto?-63:-71); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(hipX,hipY); ctx.lineTo(-22,hipY-6); ctx.stroke();
-        ctx.fillStyle='#f8fafc'; ctx.fillRect(-30,hipY-10,12,6);
-      } else if (!isMoto && mode!=='manual') {
-        const pedalX=48+Math.cos(crankAngle)*13, pedalY=-2+Math.sin(crankAngle)*13;
-        const kneeX=(hipX+pedalX)*0.5+14, kneeY=(hipY+pedalY)*0.5-4;
-        ctx.beginPath(); ctx.moveTo(hipX,hipY); ctx.lineTo(kneeX,kneeY); ctx.lineTo(pedalX,pedalY); ctx.stroke();
-        ctx.fillStyle='#f8fafc'; ctx.fillRect(pedalX-4,pedalY-3,13,6);
+      if (mode === 'flamingo') {
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(hipX + 14, hipY - 12); ctx.lineTo(34, isMoto ? -63 : -71); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(-22, hipY - 6); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(-30, hipY - 10, 12, 6);
+      } else if (!isMoto && mode !== 'manual') {
+        const pedalX = 48 + Math.cos(crankAngle) * 13, pedalY = -2 + Math.sin(crankAngle) * 13;
+        const kneeX = (hipX + pedalX) * 0.5 + 14, kneeY = (hipY + pedalY) * 0.5 - 4;
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(pedalX, pedalY); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(pedalX - 4, pedalY - 3, 13, 6);
       } else {
-        const pegX=isMoto?56:48, pegY=isMoto?-12:-2;
-        const kneeX=(hipX+pegX)*0.5+15, kneeY=(hipY+pegY)*0.5-3;
-        ctx.beginPath(); ctx.moveTo(hipX,hipY); ctx.lineTo(kneeX,kneeY); ctx.lineTo(pegX,pegY); ctx.stroke();
-        ctx.fillStyle='#f8fafc'; ctx.fillRect(pegX-4,pegY-3,13,6);
+        const pegX = isMoto ? 56 : 48;
+        const pegY = isMoto ? -12 : -2;
+        const kneeX = (hipX + pegX) * 0.5 + 15, kneeY = (hipY + pegY) * 0.5 - 3;
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(pegX, pegY); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(pegX - 4, pegY - 3, 13, 6);
       }
 
-      ctx.strokeStyle=isMoto?'#2563eb':'#e11d48'; ctx.lineWidth=14;
-      ctx.beginPath(); ctx.moveTo(hipX,hipY); ctx.lineTo(shoulderX,shoulderY); ctx.stroke();
+      // Торс — на Surron чуть более наклонён вперёд (агрессивная посадка)
+      const torsoLean = mode === 'flamingo' ? -8 : (isSurron ? 4 : 0);
+      ctx.strokeStyle = isMoto ? (isSurron ? '#1a1a1a' : '#2563eb') : '#e11d48';
+      ctx.lineWidth = 14;
+      ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shoulderX + torsoLean, shoulderY); ctx.stroke();
 
-      ctx.lineWidth=7;
-      if (mode==='handrag') {
-        ctx.strokeStyle='#fde047';
-        ctx.beginPath(); ctx.moveTo(shoulderX,shoulderY); ctx.lineTo(barX,barY); ctx.stroke();
-        ctx.strokeStyle='#f8fafc';
-        ctx.beginPath(); ctx.moveTo(shoulderX,shoulderY); ctx.lineTo(shoulderX-22,shoulderY+46); ctx.stroke();
+      ctx.lineWidth = 7;
+      if (mode === 'handrag') {
+        ctx.strokeStyle = '#fde047';
+        ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(barX, barY); ctx.stroke();
+        ctx.strokeStyle = '#f8fafc';
+        ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(shoulderX - 22, shoulderY + 46); ctx.stroke();
       } else {
-        ctx.strokeStyle='#fde047';
-        ctx.beginPath(); ctx.moveTo(shoulderX,shoulderY); ctx.lineTo((shoulderX+barX)*0.5,shoulderY+5); ctx.lineTo(barX,barY); ctx.stroke();
+        ctx.strokeStyle = '#fde047';
+        ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo((shoulderX + barX) * 0.5, shoulderY + 5); ctx.lineTo(barX, barY); ctx.stroke();
       }
 
-      const headX=shoulderX+5, headY=shoulderY-16;
-      ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(headX,headY,9,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#0f172a'; ctx.beginPath(); ctx.arc(headX,headY-2,10.5,Math.PI,0); ctx.fill();
-      ctx.fillStyle='#38bdf8'; ctx.fillRect(headX+2,headY-4,8,4);
+      const headX = shoulderX + 5 + (mode === 'flamingo' ? -5 : 0) + (isSurron ? 3 : 0);
+      const headY = shoulderY - 16;
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(headX, headY, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(headX, headY - 2, 10.5, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(headX + 2, headY - 4, 8, 4);
 
       ctx.restore();
     }
 
     function loop(now) {
-      const dt = Math.min(0.05,(now-lastTime)/1000); lastTime=now;
+      const dt = Math.min(0.05, (now - lastTime) / 1000); lastTime = now;
       update(dt);
       if (isRunning && !isPaused) {
-        // Очищаем весь canvas в реальном разрешении
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.fillStyle = '#05070d';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        // Масштабируем для отрисовки сцены
         ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY);
         drawCityBackground();
         drawTreesAndGrass();
@@ -753,35 +1022,35 @@
       document.getElementById('vehicleName').textContent = v.name;
       btnManual.disabled = !v.allowManual;
       mobManual.disabled = !v.allowManual;
-      if (!v.allowManual && mode==='manual') setMode('wheelie');
+      if (!v.allowManual && mode === 'manual') setMode('wheelie');
     }
 
     function setMode(m) {
       const v = VEHICLES[vehicleIdx];
-      if (m==='manual' && !v.allowManual) return;
+      if (m === 'manual' && !v.allowManual) return;
       mode = m;
-      trickButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode===mode));
-      mobileTrickButtonsSmall.forEach(btn => btn.classList.toggle('active', btn.dataset.mode===mode));
-      if (mode!=='none' && wheelieAngle<12 && speed>4) wheelieAngle = 15;
+      trickButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+      mobileTrickButtonsSmall.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+      if (mode !== 'none' && wheelieAngle < 12 && speed > 4) wheelieAngle = 15;
     }
 
-    trickButtons.forEach(btn => btn.addEventListener('pointerdown', e => { e.preventDefault(); if(isCrashed)return; setMode(btn.dataset.mode); }));
-    mobileTrickButtonsSmall.forEach(btn => btn.addEventListener('pointerdown', e => { e.preventDefault(); if(isCrashed)return; setMode(btn.dataset.mode); }));
+    trickButtons.forEach(btn => btn.addEventListener('pointerdown', e => { e.preventDefault(); if (isCrashed) return; setMode(btn.dataset.mode); }));
+    mobileTrickButtonsSmall.forEach(btn => btn.addEventListener('pointerdown', e => { e.preventDefault(); if (isCrashed) return; setMode(btn.dataset.mode); }));
 
-    const mainMenu=document.getElementById('mainMenu'), garageScreen=document.getElementById('garageScreen'), gameLayout=document.getElementById('gameLayout');
+    const mainMenu = document.getElementById('mainMenu'), garageScreen = document.getElementById('garageScreen'), gameLayout = document.getElementById('gameLayout');
     document.querySelector('[data-action="play"]').addEventListener('click', () => {
-      mainMenu.style.display='none'; garageScreen.classList.remove('active');
+      mainMenu.style.display = 'none'; garageScreen.classList.remove('active');
       document.getElementById('settingsBtn').classList.add('hidden');
       gameLayout.classList.add('active');
-      isRunning=true; isPaused=false; isCrashed=false; lastTime=performance.now();
+      isRunning = true; isPaused = false; isCrashed = false; lastTime = performance.now();
       resizeCanvas();
       updateVehicleUI();
       applyControlMode();
       updateMobileButtonsVisibility();
     });
-    document.querySelector('[data-action="garage"]').addEventListener('click', () => { mainMenu.style.display='none'; garageScreen.classList.add('active'); updateSelectedCard(); });
+    document.querySelector('[data-action="garage"]').addEventListener('click', () => { mainMenu.style.display = 'none'; garageScreen.classList.add('active'); updateSelectedCard(); });
     document.querySelector('[data-action="tuning"]').addEventListener('click', () => alert('Тюнинг в разработке!'));
-    document.getElementById('backBtn').addEventListener('click', () => { garageScreen.classList.remove('active'); mainMenu.style.display='flex'; });
+    document.getElementById('backBtn').addEventListener('click', () => { garageScreen.classList.remove('active'); mainMenu.style.display = 'flex'; });
     document.getElementById('settingsBtn').addEventListener('click', () => {
       document.getElementById('settingsOverlay').classList.add('active');
       applyControlMode();
@@ -789,40 +1058,40 @@
     document.getElementById('settingsClose').addEventListener('click', () => {
       document.getElementById('settingsOverlay').classList.remove('active');
     });
-    document.getElementById('settingPC').addEventListener('click', () => { controlMode='pc'; applyControlMode(); });
-    document.getElementById('settingTouch').addEventListener('click', () => { controlMode='touch'; applyControlMode(); });
+    document.getElementById('settingPC').addEventListener('click', () => { controlMode = 'pc'; applyControlMode(); });
+    document.getElementById('settingTouch').addEventListener('click', () => { controlMode = 'touch'; applyControlMode(); });
 
-    document.querySelectorAll('.vehicle-card').forEach(card => card.addEventListener('click', () => { vehicleIdx=parseInt(card.dataset.vehicle); updateSelectedCard(); }));
-    function updateSelectedCard() { document.querySelectorAll('.vehicle-card').forEach(card => card.classList.toggle('selected', parseInt(card.dataset.vehicle)===vehicleIdx)); }
+    document.querySelectorAll('.vehicle-card').forEach(card => card.addEventListener('click', () => { vehicleIdx = parseInt(card.dataset.vehicle); updateSelectedCard(); }));
+    function updateSelectedCard() { document.querySelectorAll('.vehicle-card').forEach(card => card.classList.toggle('selected', parseInt(card.dataset.vehicle) === vehicleIdx)); }
 
-    document.getElementById('prevVehicle').addEventListener('pointerdown', e => { e.preventDefault(); vehicleIdx=(vehicleIdx-1+VEHICLES.length)%VEHICLES.length; resetGame(); updateVehicleUI(); });
-    document.getElementById('nextVehicle').addEventListener('pointerdown', e => { e.preventDefault(); vehicleIdx=(vehicleIdx+1)%VEHICLES.length; resetGame(); updateVehicleUI(); });
+    document.getElementById('prevVehicle').addEventListener('pointerdown', e => { e.preventDefault(); vehicleIdx = (vehicleIdx - 1 + VEHICLES.length) % VEHICLES.length; resetGame(); updateVehicleUI(); });
+    document.getElementById('nextVehicle').addEventListener('pointerdown', e => { e.preventDefault(); vehicleIdx = (vehicleIdx + 1) % VEHICLES.length; resetGame(); updateVehicleUI(); });
 
     function togglePause() {
-      isPaused=!isPaused;
-      document.getElementById('pauseOverlay').classList.toggle('active',isPaused);
-      document.getElementById('pauseBtnSmall').textContent = isPaused?'▶ ИГРАТЬ':'❚❚ ПАУЗА';
-      if (!isPaused) lastTime=performance.now();
+      isPaused = !isPaused;
+      document.getElementById('pauseOverlay').classList.toggle('active', isPaused);
+      document.getElementById('pauseBtnSmall').textContent = isPaused ? '▶ ИГРАТЬ' : '❚❚ ПАУЗА';
+      if (!isPaused) lastTime = performance.now();
     }
     document.getElementById('pauseBtnSmall').addEventListener('click', togglePause);
     document.getElementById('mobilePauseBtn').addEventListener('click', togglePause);
-    document.getElementById('resumeBtn').addEventListener('click', () => { isPaused=false; document.getElementById('pauseOverlay').classList.remove('active'); document.getElementById('pauseBtnSmall').textContent='❚❚ ПАУЗА'; lastTime=performance.now(); });
+    document.getElementById('resumeBtn').addEventListener('click', () => { isPaused = false; document.getElementById('pauseOverlay').classList.remove('active'); document.getElementById('pauseBtnSmall').textContent = '❚❚ ПАУЗА'; lastTime = performance.now(); });
     document.getElementById('toMenuBtn').addEventListener('click', () => {
-      isRunning=false; isPaused=false;
+      isRunning = false; isPaused = false;
       gameLayout.classList.remove('active');
       document.getElementById('pauseOverlay').classList.remove('active');
       updateMobileButtonsVisibility();
-      mainMenu.style.display='flex';
+      mainMenu.style.display = 'flex';
       document.getElementById('settingsBtn').classList.remove('hidden');
     });
     document.getElementById('restartBtn').addEventListener('click', resetGame);
 
-    function triggerCrash(r) { isCrashed=true; document.getElementById('crashReason').textContent=r; document.getElementById('crashBanner').classList.add('active'); }
-    function resetGame() { isCrashed=false; speed=0; wheelieAngle=0; document.getElementById('crashBanner').classList.remove('active'); }
+    function triggerCrash(r) { isCrashed = true; document.getElementById('crashReason').textContent = r; document.getElementById('crashBanner').classList.add('active'); }
+    function resetGame() { isCrashed = false; speed = 0; wheelieAngle = 0; document.getElementById('crashBanner').classList.remove('active'); }
 
     function bindHold(el, key) {
-      const s = e => { e.preventDefault(); controls[key]=true; el.classList.add('pressed'); };
-      const e2 = e => { e.preventDefault(); controls[key]=false; el.classList.remove('pressed'); };
+      const s = e => { e.preventDefault(); controls[key] = true; el.classList.add('pressed'); };
+      const e2 = e => { e.preventDefault(); controls[key] = false; el.classList.remove('pressed'); };
       el.addEventListener('pointerdown', s);
       el.addEventListener('pointerup', e2);
       el.addEventListener('pointerleave', e2);
@@ -835,18 +1104,18 @@
     bindHold(document.getElementById('mobileBrake'), 'brake');
 
     window.addEventListener('keydown', e => {
-      if (e.code==='Escape') { if(isRunning) togglePause(); return; }
-      if (e.code==='ArrowRight'||e.code==='KeyD'||e.code==='Space') { controls.gas=true; document.getElementById('gasBtnSide').classList.add('pressed'); document.getElementById('mobileGas').classList.add('pressed'); }
-      if (e.code==='ArrowLeft'||e.code==='KeyA') { controls.brake=true; document.getElementById('brakeBtnSide').classList.add('pressed'); document.getElementById('mobileBrake').classList.add('pressed'); }
-      if (e.code==='Digit1') setMode('none');
-      if (e.code==='Digit2') setMode('wheelie');
-      if (e.code==='Digit3') setMode('handrag');
-      if (e.code==='Digit4') setMode('manual');
-      if (e.code==='Digit5') setMode('flamingo');
+      if (e.code === 'Escape') { if (isRunning) togglePause(); return; }
+      if (e.code === 'ArrowRight' || e.code === 'KeyD' || e.code === 'Space') { controls.gas = true; document.getElementById('gasBtnSide').classList.add('pressed'); document.getElementById('mobileGas').classList.add('pressed'); }
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') { controls.brake = true; document.getElementById('brakeBtnSide').classList.add('pressed'); document.getElementById('mobileBrake').classList.add('pressed'); }
+      if (e.code === 'Digit1') setMode('none');
+      if (e.code === 'Digit2') setMode('wheelie');
+      if (e.code === 'Digit3') setMode('handrag');
+      if (e.code === 'Digit4') setMode('manual');
+      if (e.code === 'Digit5') setMode('flamingo');
     });
     window.addEventListener('keyup', e => {
-      if (e.code==='ArrowRight'||e.code==='KeyD'||e.code==='Space') { controls.gas=false; document.getElementById('gasBtnSide').classList.remove('pressed'); document.getElementById('mobileGas').classList.remove('pressed'); }
-      if (e.code==='ArrowLeft'||e.code==='KeyA') { controls.brake=false; document.getElementById('brakeBtnSide').classList.remove('pressed'); document.getElementById('mobileBrake').classList.remove('pressed'); }
+      if (e.code === 'ArrowRight' || e.code === 'KeyD' || e.code === 'Space') { controls.gas = false; document.getElementById('gasBtnSide').classList.remove('pressed'); document.getElementById('mobileGas').classList.remove('pressed'); }
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') { controls.brake = false; document.getElementById('brakeBtnSide').classList.remove('pressed'); document.getElementById('mobileBrake').classList.remove('pressed'); }
     });
 
     applyControlMode();
