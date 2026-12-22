@@ -35,8 +35,7 @@
     .garage {
       display: none; flex-direction: column; align-items: center; gap: 2rem;
       min-height: 100vh; width: 100%; padding: 5rem 2rem 2rem; animation: fadeIn 0.8s ease-out;
-      overflow-y: auto;
-      max-height: 100vh;
+      overflow-y: auto; max-height: 100vh;
     }
     .garage.active { display: flex; }
     .garage__title { font-size: 2.5rem; font-weight: 700; letter-spacing: 0.15em; color: #fff; }
@@ -697,37 +696,40 @@
       ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(115, -18); ctx.lineTo(wheelbase, 0); ctx.stroke();
 
-      // Переднее крыло — НИЗКОЕ, не торчит вверх (макс y = -25)
+      // ✅ ПЕРЕДНЕЕ КРЫЛО — НАД колесом (y от -30 до -55)
+      // Колесо радиус 31, центр в (124,0). Крыло должно быть выше -31
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(wheelbase - 22, -12);
-      ctx.quadraticCurveTo(wheelbase - 8, -22, wheelbase + 5, -25);
-      ctx.quadraticCurveTo(wheelbase + 22, -22, wheelbase + 26, -12);
-      ctx.quadraticCurveTo(wheelbase + 12, -18, wheelbase, -20);
-      ctx.quadraticCurveTo(wheelbase - 12, -18, wheelbase - 22, -12);
+      ctx.moveTo(wheelbase - 28, -32);
+      ctx.quadraticCurveTo(wheelbase - 10, -55, wheelbase + 5, -58);
+      ctx.quadraticCurveTo(wheelbase + 25, -55, wheelbase + 30, -32);
+      ctx.quadraticCurveTo(wheelbase + 15, -40, wheelbase, -42);
+      ctx.quadraticCurveTo(wheelbase - 15, -40, wheelbase - 28, -32);
       ctx.closePath();
       ctx.fill();
+      // Жёлтый акцент
       ctx.fillStyle = '#ffd700';
       ctx.beginPath();
-      ctx.moveTo(wheelbase + 2, -20); ctx.lineTo(wheelbase + 10, -20); ctx.lineTo(wheelbase + 8, -15); ctx.closePath();
+      ctx.moveTo(wheelbase + 2, -50); ctx.lineTo(wheelbase + 12, -50); ctx.lineTo(wheelbase + 10, -42); ctx.closePath();
       ctx.fill();
 
-      // Заднее крыло — НАД колесом, не внутри (y от -22 до -42)
+      // ✅ ЗАДНЕЕ КРЫЛО — НАД колесом (y от -25 до -48), не в воздухе
+      // Колесо радиус 31, центр в (0,0). Крыло должно быть выше -31
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(-42, -22);
-      ctx.quadraticCurveTo(-30, -38, -10, -42);
-      ctx.lineTo(8, -40);
-      ctx.lineTo(8, -32);
-      ctx.quadraticCurveTo(-15, -32, -30, -22);
-      ctx.lineTo(-42, -22);
+      ctx.moveTo(-35, -28);
+      ctx.quadraticCurveTo(-25, -48, -8, -50);
+      ctx.lineTo(10, -48);
+      ctx.lineTo(10, -40);
+      ctx.quadraticCurveTo(-10, -42, -22, -30);
+      ctx.lineTo(-35, -28);
       ctx.closePath();
       ctx.fill();
-      // Острый кончик
+      // Острый кончик назад
       ctx.beginPath();
-      ctx.moveTo(-42, -22);
-      ctx.lineTo(-55, -20);
-      ctx.lineTo(-50, -25);
+      ctx.moveTo(-35, -28);
+      ctx.lineTo(-50, -26);
+      ctx.lineTo(-45, -32);
       ctx.closePath();
       ctx.fill();
 
@@ -769,16 +771,22 @@
       drawWheel(rearX, 0, wheelR, true, false);
       drawWheel(frontX, 0, wheelR, true, false);
 
+      // Маятник/рама нижняя
       ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 6; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(52, -8); ctx.lineTo(92, -62); ctx.stroke();
+      
+      // Мотор/блок
       ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.roundRect(45, -36, 34, 28, 5); ctx.fill();
+      
+      // Подножка/рама
       ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(74, -26); ctx.lineTo(18, -46); ctx.stroke();
       
-      // Основной синий пластик (бак)
+      // Основной синий пластик (бак + боковина)
       ctx.fillStyle = '#1d4ed8';
       ctx.beginPath(); ctx.moveTo(12, -52); ctx.lineTo(88, -66); ctx.lineTo(96, -46); ctx.lineTo(35, -44); ctx.closePath(); ctx.fill();
       
-      // Длинный синий хвост (задний пластик) — вытянут как на фото YZ450F
+      // ✅ ЗАДНИЙ ПЛАСТИК (длинный хвост как на фото YZ450F с красным кругом)
+      // Тянется от сиденья далеко назад, с номерной табличкой
       ctx.fillStyle = '#2563eb';
       ctx.beginPath();
       ctx.moveTo(88, -66);
@@ -808,6 +816,24 @@
       ctx.lineTo(155, -58);
       ctx.lineTo(152, -54);
       ctx.lineTo(128, -56);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Номерная табличка на хвосте (белый прямоугольник)
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.roundRect(140, -64, 18, 10, 2);
+      ctx.fill();
+      
+      // ✅ ПЕРЕДНЕЕ КРЫЛО (чёрное, над передним колесом)
+      // Колесо радиус ~33.6, центр в (frontX, 0). Крыло должно быть выше -33
+      ctx.fillStyle = '#0a0a0a';
+      ctx.beginPath();
+      ctx.moveTo(frontX - 30, -32);
+      ctx.quadraticCurveTo(frontX - 10, -55, frontX + 5, -58);
+      ctx.quadraticCurveTo(frontX + 25, -55, frontX + 32, -32);
+      ctx.quadraticCurveTo(frontX + 15, -40, frontX, -42);
+      ctx.quadraticCurveTo(frontX - 15, -40, frontX - 30, -32);
       ctx.closePath();
       ctx.fill();
       
