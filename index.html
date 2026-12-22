@@ -65,7 +65,7 @@
     .game-layout.active { display: flex; }
     .game-main { flex: 1; position: relative; overflow: hidden; background: #05070d; }
     .viewport { position: relative; width: 100%; height: 100%; }
-    canvas { display: block; width: 100%; height: 100%; background: #05070d; }
+    canvas { display: block; width: 100%; height: 100%; background: #05070d; image-rendering: -webkit-optimize-contrast; }
 
     .pause-overlay, .crash-banner, .settings-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.8);
@@ -99,7 +99,6 @@
       overflow-y: auto;
       z-index: 45; position: relative;
     }
-    /* ГЛАВНОЕ ИСПРАВЛЕНИЕ: скрываем панель по классу, а не по ширине экрана */
     body.touch-mode .side-panel { display: none !important; }
 
     .panel-section { background: rgba(20, 25, 40, 0.6); border: 1px solid rgba(90, 140, 230, 0.2); border-radius: 10px; padding: 10px; }
@@ -129,7 +128,6 @@
     .controls-hint kbd { display: inline-block; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 3px; padding: 1px 5px; font-family: monospace; font-size: 10px; color: #cbd5e1; }
 
     /* ===== МОБИЛЬНЫЕ КНОПКИ ===== */
-    /* Газ/Тормоз — большие полукруги по нижним углам */
     .mobile-controls {
       display: none;
       position: fixed;
@@ -161,19 +159,18 @@
     .mobile-btn.brake { background: rgba(231, 76, 60, 0.4); border-color: #e74c3c; }
     .mobile-btn.brake.pressed { background: rgba(231, 76, 60, 0.85); }
 
-    /* Трюки — ряд сверху по центру */
+    /* ТРЮКИ — СПРАВА СВЕРХУ */
     .mobile-tricks-bar {
       display: none;
       position: fixed;
       top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
+      right: 10px;
       z-index: 60;
       pointer-events: none;
       flex-direction: row;
-      gap: 10px;
+      gap: 8px;
       background: rgba(10, 14, 28, 0.7);
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 40px;
       border: 1px solid rgba(90, 140, 230, 0.25);
       backdrop-filter: blur(6px);
@@ -181,17 +178,17 @@
     body.game-active.touch-mode .mobile-tricks-bar { display: flex; }
 
     .mobile-trick-btn-small {
-      width: 52px; height: 52px;
+      width: 48px; height: 48px;
       border-radius: 50%;
       border: 2px solid rgba(110, 181, 255, 0.4);
       background: rgba(20, 25, 40, 0.85);
       color: #cbd5e1;
-      font-size: 13px; font-weight: 800;
+      font-size: 11px; font-weight: 800;
       cursor: pointer; pointer-events: auto;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       line-height: 1;
     }
-    .mobile-trick-btn-small .num { font-size: 16px; color: #6eb5ff; }
+    .mobile-trick-btn-small .num { font-size: 14px; color: #6eb5ff; font-weight: 800; }
     .mobile-trick-btn-small.active { background: #6eb5ff; color: #0f172a; border-color: #fff; }
     .mobile-trick-btn-small.active .num { color: #0f172a; }
     .mobile-trick-btn-small:active { transform: scale(0.9); }
@@ -213,22 +210,22 @@
     }
     body.game-active.touch-mode .mobile-pause-btn { display: flex; }
 
-    /* Мини-телеметрия */
+    /* ТЕЛЕМЕТРИЯ — СВЕРХУ (слева, рядом с паузой) */
     .mini-telemetry {
       display: none;
       position: fixed;
-      bottom: 150px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 10px;
+      left: 70px;
       z-index: 59;
       background: rgba(0,0,0,0.55);
-      padding: 6px 16px;
+      padding: 6px 14px;
       border-radius: 20px;
       color: #fff;
-      font-size: 14px; font-weight: 700;
+      font-size: 13px; font-weight: 700;
       pointer-events: none;
-      gap: 14px;
+      gap: 12px;
       border: 1px solid rgba(90, 140, 230, 0.2);
+      backdrop-filter: blur(4px);
     }
     body.game-active.touch-mode .mini-telemetry { display: flex; }
 
@@ -237,8 +234,9 @@
       .btn { width: 150px; height: 150px; font-size: 1.1rem; }
       .mobile-btn { width: 110px; height: 110px; font-size: 14px; }
       .mobile-btn .icon { font-size: 26px; }
-      .mobile-trick-btn-small { width: 46px; height: 46px; font-size: 11px; }
-      .mobile-trick-btn-small .num { font-size: 14px; }
+      .mobile-trick-btn-small { width: 42px; height: 42px; font-size: 10px; }
+      .mobile-trick-btn-small .num { font-size: 12px; }
+      .mini-telemetry { font-size: 11px; padding: 5px 10px; gap: 8px; left: 65px; }
     }
   </style>
 </head>
@@ -347,18 +345,20 @@
   <!-- МОБИЛЬНЫЙ ИНТЕРФЕЙС -->
   <button class="mobile-pause-btn" id="mobilePauseBtn">❚❚</button>
 
+  <!-- Телеметрия сверху слева -->
+  <div class="mini-telemetry" id="miniTelemetry">
+    <span id="miniSpeed">0.0 км/ч</span>
+    <span id="miniAngle">0°</span>
+    <span id="miniBridge">420м</span>
+  </div>
+
+  <!-- Трюки справа сверху -->
   <div class="mobile-tricks-bar" id="mobileTricksBar">
     <button class="mobile-trick-btn-small active" data-mode="none"><span class="num">1</span>—</button>
     <button class="mobile-trick-btn-small" data-mode="wheelie"><span class="num">2</span>Вил</button>
     <button class="mobile-trick-btn-small" data-mode="handrag"><span class="num">3</span>Хен</button>
     <button class="mobile-trick-btn-small" data-mode="manual" id="mobManual"><span class="num">4</span>Мэн</button>
     <button class="mobile-trick-btn-small" data-mode="flamingo"><span class="num">5</span>Фла</button>
-  </div>
-
-  <div class="mini-telemetry" id="miniTelemetry">
-    <span id="miniSpeed">0.0 км/ч</span>
-    <span id="miniAngle">0°</span>
-    <span id="miniBridge">420м</span>
   </div>
 
   <div class="mobile-controls" id="mobileControls">
@@ -393,23 +393,26 @@
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
 
-    // ===== ИСПРАВЛЕННОЕ МАСШТАБИРОВАНИЕ =====
-    // Виртуальная сцена всегда 960x600. Игра влезает целиком, без обрезки.
+    // ===== ВЫСОКОЕ КАЧЕСТВО ОТРИСОВКИ =====
     const BASE_W = 960, BASE_H = 600;
+    let dpr = window.devicePixelRatio || 1;
     let scale = 1, offsetX = 0, offsetY = 0;
-    const viewW = BASE_W; // мир в виртуальных координатах
+    const viewW = BASE_W;
 
     function resizeCanvas() {
+      dpr = window.devicePixelRatio || 1;
       const w = canvas.clientWidth || window.innerWidth;
       const h = canvas.clientHeight || window.innerHeight;
-      canvas.width = w;
-      canvas.height = h;
-      scale = Math.min(w / BASE_W, h / BASE_H);
-      offsetX = (w - BASE_W * scale) / 2;
-      offsetY = (h - BASE_H * scale) / 2;
+      // Реальное разрешение = размер экрана × DPR (для чёткости на Retina/телефонах)
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      // Масштаб для вписывания сцены 960x600 в экран
+      scale = Math.min(w / BASE_W, h / BASE_H) * dpr;
+      offsetX = (canvas.width - BASE_W * scale) / 2;
+      offsetY = (canvas.height - BASE_H * scale) / 2;
     }
     window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 100));
+    window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 200));
     resizeCanvas();
 
     let vehicleIdx = 0, mode = 'none', isPaused = false, isRunning = false, isCrashed = false;
@@ -725,9 +728,11 @@
       const dt = Math.min(0.05,(now-lastTime)/1000); lastTime=now;
       update(dt);
       if (isRunning && !isPaused) {
+        // Очищаем весь canvas в реальном разрешении
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.fillStyle = '#05070d';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // Масштабируем для отрисовки сцены
         ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY);
         drawCityBackground();
         drawTreesAndGrass();
