@@ -690,7 +690,7 @@
       ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(115, -18); ctx.lineTo(wheelbase, 0); ctx.stroke();
 
-      // Переднее крыло Surron — над колесом
+      // Переднее крыло Surron
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
       ctx.moveTo(96, -30);
@@ -705,7 +705,7 @@
       ctx.moveTo(122, -50); ctx.lineTo(132, -50); ctx.lineTo(130, -42); ctx.closePath();
       ctx.fill();
 
-      // Заднее крыло Surron — над колесом, правее
+      // Заднее крыло Surron
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
       ctx.moveTo(-22, -28);
@@ -723,6 +723,7 @@
       ctx.closePath();
       ctx.fill();
 
+      // Сиденье
       ctx.fillStyle = '#1a1a1a';
       ctx.beginPath();
       ctx.moveTo(18, -52);
@@ -732,17 +733,51 @@
       ctx.closePath();
       ctx.fill();
 
+      // ✅ РУЛЬ SURRON — реалистичный мотокроссовый (высокий, с изогнутыми грипсами)
+      // Стойка руля (траверса)
       ctx.strokeStyle = '#0a0a0a';
-      ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(95, -58); ctx.lineTo(98, -78); ctx.stroke();
-      ctx.lineWidth = 7;
-      ctx.beginPath(); ctx.moveTo(85, -80); ctx.lineTo(112, -80); ctx.stroke();
-      ctx.fillStyle = '#1a1a1a';
-      ctx.fillRect(82, -83, 8, 7);
-      ctx.fillRect(110, -83, 8, 7);
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(95, -58); ctx.lineTo(98, -72); ctx.stroke();
+      // Перекладина руля (широкая)
+      ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(78, -78); ctx.lineTo(118, -78); ctx.stroke();
+      // Левый грипс (чёрный, изогнут вниз)
+      ctx.strokeStyle = '#1a1a1a';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(78, -78);
+      ctx.quadraticCurveTo(72, -78, 70, -72);
+      ctx.stroke();
+      // Правый грипс (чёрный, изогнут вниз)
+      ctx.beginPath();
+      ctx.moveTo(118, -78);
+      ctx.quadraticCurveTo(124, -78, 126, -72);
+      ctx.stroke();
+      // Рычаг тормоза (справа)
+      ctx.strokeStyle = '#8a7a3a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(120, -75);
+      ctx.lineTo(128, -68);
+      ctx.stroke();
+      // Тросик газа (слева)
+      ctx.strokeStyle = '#444';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(76, -75);
+      ctx.lineTo(70, -65);
+      ctx.stroke();
+      // Приборка (маленький экранчик по центру)
       ctx.fillStyle = '#2a2a2a';
-      ctx.fillRect(92, -85, 12, 6);
+      ctx.beginPath();
+      ctx.roundRect(92, -82, 14, 8, 2);
+      ctx.fill();
+      // Зелёный индикатор на приборке
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(95, -80, 4, 3);
 
+      // Подножки
       ctx.fillStyle = '#222';
       ctx.fillRect(48, -8, 10, 4);
       ctx.fillRect(62, -8, 10, 4);
@@ -769,35 +804,35 @@
       ctx.fillStyle = '#1d4ed8';
       ctx.beginPath(); ctx.moveTo(12, -52); ctx.lineTo(88, -66); ctx.lineTo(96, -46); ctx.lineTo(35, -44); ctx.closePath(); ctx.fill();
       
-      // ✅ ЗАДНЕЕ КРЫЛО — ПРЯМОЕ И СИНЕЕ (горизонтальная планка над задним колесом, тянется назад)
+      // ✅ ЗАДНЕЕ КРЫЛО — В 2 РАЗА КОРОЧЕ (было от -38 до 18, стало от -20 до 10)
       ctx.fillStyle = '#2563eb';
       ctx.beginPath();
-      ctx.moveTo(-38, -40);
-      ctx.lineTo(18, -40);
-      ctx.lineTo(18, -48);
-      ctx.lineTo(-38, -48);
+      ctx.moveTo(-20, -40);
+      ctx.lineTo(10, -40);
+      ctx.lineTo(10, -48);
+      ctx.lineTo(-20, -48);
       ctx.closePath();
       ctx.fill();
       // Обводка
       ctx.strokeStyle = '#1e3a8a';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(-38, -40);
-      ctx.lineTo(18, -40);
-      ctx.lineTo(18, -48);
-      ctx.lineTo(-38, -48);
+      ctx.moveTo(-20, -40);
+      ctx.lineTo(10, -40);
+      ctx.lineTo(10, -48);
+      ctx.lineTo(-20, -48);
       ctx.closePath();
       ctx.stroke();
-      // Острый кончик хвоста
+      // Маленький кончик хвоста
       ctx.fillStyle = '#2563eb';
       ctx.beginPath();
-      ctx.moveTo(-38, -48);
-      ctx.lineTo(-48, -44);
-      ctx.lineTo(-38, -40);
+      ctx.moveTo(-20, -48);
+      ctx.lineTo(-26, -44);
+      ctx.lineTo(-20, -40);
       ctx.closePath();
       ctx.fill();
       
-      // ✅ ПЕРЕДНЕЕ КРЫЛО — СИНЕЕ, СЛЕГКА ИЗОГНУТОЕ (дуга над передним колесом)
+      // ✅ ПЕРЕДНЕЕ КРЫЛО — СИНЕЕ, СЛЕГКА ИЗОГНУТОЕ
       ctx.fillStyle = '#1d4ed8';
       ctx.beginPath();
       ctx.moveTo(frontX - 32, -28);
@@ -807,7 +842,6 @@
       ctx.quadraticCurveTo(frontX - 14, -34, frontX - 32, -28);
       ctx.closePath();
       ctx.fill();
-      // Обводка переднего крыла
       ctx.strokeStyle = '#1e3a8a';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -881,7 +915,7 @@
       const shoulderX = hipX + 26 - leanBack;
       const shoulderY = hipY - 38;
       const barX = isSurron ? 98 : 94;
-      const barY = isSurron ? -80 : (isMoto ? -74 : -70);
+      const barY = isSurron ? -78 : (isMoto ? -74 : -70);
 
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 
