@@ -622,37 +622,33 @@
       });
     }
 
-    function drawWheel(x,y,radius,isMoto,isSurron) {
-      ctx.save(); ctx.translate(x,y); ctx.rotate(wheelRotation);
+    function drawWheel(x, y, radius, isMoto, isSurron) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(wheelRotation);
       // Шина
-      ctx.beginPath(); ctx.arc(0,0,radius,0,Math.PI*2);
+      ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI*2);
       ctx.fillStyle = '#0a0a0a';
       ctx.fill();
       // Протектор (шипы для эндуро)
       if (isSurron) {
-        ctx.fillStyle = '#1a1a1a';
+        ctx.fillStyle = '#1f1f1f';
         for (let i = 0; i < 32; i++) {
           const a = (i / 32) * Math.PI * 2;
-          const px = Math.cos(a) * (radius - 2);
-          const py = Math.sin(a) * (radius - 2);
           ctx.beginPath();
-          ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+          ctx.arc(Math.cos(a) * (radius - 2), Math.sin(a) * (radius - 2), 2.2, 0, Math.PI*2);
           ctx.fill();
         }
       }
       // Обод
-      ctx.beginPath(); ctx.arc(0,0,radius-5,0,Math.PI*2);
-      ctx.strokeStyle = isMoto ? (isSurron ? '#c9a227' : '#38bdf8') : '#334155';
+      ctx.beginPath(); ctx.arc(0, 0, radius-5, 0, Math.PI*2);
+      ctx.strokeStyle = isSurron ? '#dc2626' : (isMoto ? '#38bdf8' : '#334155');
       ctx.lineWidth = 3;
       ctx.stroke();
       // Спицы
       ctx.strokeStyle = '#94a3b8';
       ctx.lineWidth = 1.2;
-      const spokes = isSurron ? 28 : 6;
       if (isSurron) {
-        // Тонкие спицы как на эндуро
-        for (let i = 0; i < spokes; i++) {
-          const a = (i / spokes) * Math.PI * 2;
+        for (let i = 0; i < 28; i++) {
+          const a = (i / 28) * Math.PI * 2;
           ctx.beginPath();
           ctx.moveTo(Math.cos(a) * 6, Math.sin(a) * 6);
           ctx.lineTo(Math.cos(a) * (radius - 6), Math.sin(a) * (radius - 6));
@@ -668,206 +664,141 @@
         }
       }
       // Тормозной диск
-      ctx.beginPath(); ctx.arc(0,0,11,0,Math.PI*2);
+      ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI*2);
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 2;
       ctx.stroke();
       // Втулка
-      ctx.beginPath(); ctx.arc(0,0,5,0,Math.PI*2);
+      ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI*2);
       ctx.fillStyle = '#222';
       ctx.fill();
       ctx.restore();
     }
 
-    // ===== ОТРИСОВКА SURRON ULTRA BEE =====
-    function drawSurron(cx, cy) {
-      const s = 1.1;
-      const rearX = -65 * s;
-      const frontX = 65 * s;
-      const wheelR = 34 * s;
+    // ===== SURRON ULTRA BEE =====
+    // Система координат: заднее колесо в (0,0), переднее в (124,0)
+    function drawSurron() {
+      const wheelR = 31;
+      const wheelbase = 124;
 
-      // Колёса (толстые, эндуро)
-      drawWheel(rearX, 0, wheelR, true, true);
-      drawWheel(frontX, 0, wheelR, true, true);
+      // Колёса
+      drawWheel(0, 0, wheelR, true, true);
+      drawWheel(wheelbase, 0, wheelR, true, true);
 
-      // ===== ЦЕПЬ (от мотора к заднему колесу) =====
+      // ===== ЦЕПЬ =====
       ctx.strokeStyle = '#8a7a3a';
       ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(10*s, -10*s);
-      ctx.lineTo(rearX + 12, -5);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(10*s, -4*s);
-      ctx.lineTo(rearX + 12, 3);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(55, -20); ctx.lineTo(12, -5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(55, -14); ctx.lineTo(12, 2); ctx.stroke();
 
       // ===== ЗАДНИЙ МАЯТНИК =====
       ctx.strokeStyle = '#0a0a0a';
-      ctx.lineWidth = 10;
+      ctx.lineWidth = 9;
       ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(5*s, -15*s);
-      ctx.lineTo(rearX, 0);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(55, -15); ctx.stroke();
 
-      // ===== ЭЛЕКТРОМОТОР (большой круг в центре) =====
+      // ===== ЭЛЕКТРОМОТОР (центр) =====
       ctx.fillStyle = '#1a1a1a';
-      ctx.beginPath();
-      ctx.arc(5*s, -15*s, 18*s, 0, Math.PI*2);
-      ctx.fill();
-      // Корпус мотора
+      ctx.beginPath(); ctx.arc(55, -20, 17, 0, Math.PI*2); ctx.fill();
       ctx.strokeStyle = '#2a2a2a';
       ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(5*s, -15*s, 18*s, 0, Math.PI*2);
-      ctx.stroke();
-      // Жёлтый акцент на моторе
+      ctx.beginPath(); ctx.arc(55, -20, 17, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = '#ffd700';
+      ctx.beginPath(); ctx.arc(55, -20, 7, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#0a0a0a';
+      ctx.beginPath(); ctx.arc(55, -20, 3.5, 0, Math.PI*2); ctx.fill();
+
+      // ===== БАТАРЕЯ (с жёлтыми вставками) =====
+      ctx.fillStyle = '#0a0a0a';
+      ctx.beginPath(); ctx.roundRect(42, -58, 50, 30, 4); ctx.fill();
+      // Жёлтые геометрические вставки
       ctx.fillStyle = '#ffd700';
       ctx.beginPath();
-      ctx.arc(5*s, -15*s, 8*s, 0, Math.PI*2);
+      ctx.moveTo(50, -55); ctx.lineTo(72, -55); ctx.lineTo(60, -35); ctx.closePath();
       ctx.fill();
-      // Центр мотора
-      ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.arc(5*s, -15*s, 4*s, 0, Math.PI*2);
+      ctx.moveTo(78, -55); ctx.lineTo(90, -55); ctx.lineTo(84, -40); ctx.closePath();
       ctx.fill();
+      ctx.fillRect(45, -40, 10, 4);
 
-      // ===== БАТАРЕЯ (прямоугольник с жёлтыми вставками) =====
-      ctx.fillStyle = '#0a0a0a';
-      ctx.beginPath();
-      ctx.roundRect(-20*s, -55*s, 55*s, 30*s, 4);
-      ctx.fill();
-      // Жёлтые геометрические вставки (как на фото)
-      ctx.fillStyle = '#ffd700';
-      // Большой треугольник
-      ctx.beginPath();
-      ctx.moveTo(-10*s, -52*s);
-      ctx.lineTo(15*s, -52*s);
-      ctx.lineTo(5*s, -30*s);
-      ctx.closePath();
-      ctx.fill();
-      // Маленький треугольник
-      ctx.beginPath();
-      ctx.moveTo(18*s, -52*s);
-      ctx.lineTo(32*s, -52*s);
-      ctx.lineTo(25*s, -35*s);
-      ctx.closePath();
-      ctx.fill();
-      // Полоса
-      ctx.fillRect(-18*s, -38*s, 12*s, 4*s);
-
-      // ===== РАМА (чёрная, угловатая) =====
+      // ===== РАМА =====
       ctx.strokeStyle = '#0a0a0a';
-      ctx.lineWidth = 8;
+      ctx.lineWidth = 7;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      // Верхняя труба
-      ctx.beginPath();
-      ctx.moveTo(-25*s, -50*s);
-      ctx.lineTo(25*s, -55*s);
-      ctx.stroke();
-      // Подседельная
-      ctx.beginPath();
-      ctx.moveTo(-15*s, -50*s);
-      ctx.lineTo(-30*s, -20*s);
-      ctx.stroke();
-      // Нижняя
-      ctx.beginPath();
-      ctx.moveTo(-20*s, -25*s);
-      ctx.lineTo(10*s, -20*s);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(40, -52); ctx.lineTo(95, -58); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(45, -50); ctx.lineTo(20, -22); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(42, -28); ctx.lineTo(58, -22); ctx.stroke();
 
       // ===== ЗОЛОТАЯ ВИЛКА =====
       ctx.strokeStyle = '#c9a227';
-      ctx.lineWidth = 10;
+      ctx.lineWidth = 9;
       ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(25*s, -55*s);
-      ctx.lineTo(45*s, -20*s);
-      ctx.stroke();
-      // Блик на вилке
+      ctx.beginPath(); ctx.moveTo(95, -58); ctx.lineTo(115, -18); ctx.stroke();
       ctx.strokeStyle = '#e8c850';
       ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(27*s, -53*s);
-      ctx.lineTo(43*s, -22*s);
-      ctx.stroke();
-      // Нижняя часть вилки (чёрная)
+      ctx.beginPath(); ctx.moveTo(97, -56); ctx.lineTo(113, -20); ctx.stroke();
+      // Нижняя часть вилки
       ctx.strokeStyle = '#1a1a1a';
-      ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.moveTo(45*s, -20*s);
-      ctx.lineTo(frontX, 0);
-      ctx.stroke();
+      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(115, -18); ctx.lineTo(wheelbase, 0); ctx.stroke();
 
-      // ===== ПЕРЕДНЕЕ КРЫЛО (острое, торчит вперёд) =====
+      // ===== ПЕРЕДНЕЕ КРЫЛО (острое) =====
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(frontX - 25*s, -25*s);
-      ctx.quadraticCurveTo(frontX - 5*s, -60*s, frontX + 15*s, -65*s);
-      ctx.quadraticCurveTo(frontX + 30*s, -60*s, frontX + 35*s, -30*s);
-      ctx.quadraticCurveTo(frontX + 20*s, -35*s, frontX + 5*s, -38*s);
-      ctx.quadraticCurveTo(frontX - 15*s, -35*s, frontX - 25*s, -25*s);
+      ctx.moveTo(wheelbase - 22, -22);
+      ctx.quadraticCurveTo(wheelbase - 5, -55, wheelbase + 12, -60);
+      ctx.quadraticCurveTo(wheelbase + 28, -55, wheelbase + 32, -28);
+      ctx.quadraticCurveTo(wheelbase + 18, -32, wheelbase + 4, -35);
+      ctx.quadraticCurveTo(wheelbase - 12, -32, wheelbase - 22, -22);
       ctx.closePath();
       ctx.fill();
-      // Жёлтый акцент на крыле
+      // Жёлтый акцент
       ctx.fillStyle = '#ffd700';
       ctx.beginPath();
-      ctx.moveTo(frontX + 5*s, -55*s);
-      ctx.lineTo(frontX + 15*s, -55*s);
-      ctx.lineTo(frontX + 12*s, -45*s);
-      ctx.closePath();
+      ctx.moveTo(wheelbase + 3, -50); ctx.lineTo(wheelbase + 13, -50); ctx.lineTo(wheelbase + 10, -42); ctx.closePath();
       ctx.fill();
 
       // ===== ЗАДНЕЕ КРЫЛО (острое, торчит назад) =====
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(rearX - 30*s, -20*s);
-      ctx.quadraticCurveTo(rearX - 15*s, -45*s, -5*s, -50*s);
-      ctx.lineTo(-5*s, -42*s);
-      ctx.quadraticCurveTo(rearX - 15*s, -40*s, rearX - 25*s, -18*s);
+      ctx.moveTo(-28, -18);
+      ctx.quadraticCurveTo(-12, -42, 8, -48);
+      ctx.lineTo(8, -40);
+      ctx.quadraticCurveTo(-12, -38, -22, -16);
       ctx.closePath();
       ctx.fill();
 
-      // ===== СИДЕНЬЕ (высокое, чёрное) =====
+      // ===== СИДЕНЬЕ =====
       ctx.fillStyle = '#1a1a1a';
       ctx.beginPath();
-      ctx.moveTo(-35*s, -55*s);
-      ctx.quadraticCurveTo(-10*s, -62*s, 10*s, -58*s);
-      ctx.lineTo(12*s, -50*s);
-      ctx.quadraticCurveTo(-10*s, -52*s, -33*s, -48*s);
+      ctx.moveTo(18, -52);
+      ctx.quadraticCurveTo(40, -60, 62, -56);
+      ctx.lineTo(64, -48);
+      ctx.quadraticCurveTo(40, -50, 20, -45);
       ctx.closePath();
       ctx.fill();
 
-      // ===== РУЛЬ (высокий, кроссовый) =====
+      // ===== РУЛЬ =====
       ctx.strokeStyle = '#0a0a0a';
       ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(25*s, -55*s);
-      ctx.lineTo(28*s, -75*s);
-      ctx.stroke();
-      // Перекладина
+      ctx.beginPath(); ctx.moveTo(95, -58); ctx.lineTo(98, -78); ctx.stroke();
       ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.moveTo(15*s, -77*s);
-      ctx.lineTo(42*s, -77*s);
-      ctx.stroke();
-      // Грипсы
+      ctx.beginPath(); ctx.moveTo(85, -80); ctx.lineTo(112, -80); ctx.stroke();
       ctx.fillStyle = '#1a1a1a';
-      ctx.fillRect(12*s, -80*s, 8*s, 7*s);
-      ctx.fillRect(40*s, -80*s, 8*s, 7*s);
-      // Зеркало/приборка
+      ctx.fillRect(82, -83, 8, 7);
+      ctx.fillRect(110, -83, 8, 7);
+      // Приборка
       ctx.fillStyle = '#2a2a2a';
-      ctx.fillRect(22*s, -82*s, 12*s, 6*s);
+      ctx.fillRect(92, -85, 12, 6);
 
-      // ===== ПЕДАЛИ/ПОДНОЖКИ =====
+      // ===== ПОДНОЖКИ =====
       ctx.fillStyle = '#222';
-      ctx.fillRect(-20*s, -8*s, 10*s, 4*s);
-      ctx.fillRect(15*s, -8*s, 10*s, 4*s);
+      ctx.fillRect(48, -8, 10, 4);
+      ctx.fillRect(62, -8, 10, 4);
     }
 
-    // ===== ОТРИСОВКА YAMAHA =====
+    // ===== YAMAHA YZ450 =====
     function drawYamaha() {
       const s = 1.05;
       const rearX = 0;
@@ -890,7 +821,7 @@
       ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.roundRect(22, -64, 48, 9, 4); ctx.fill();
     }
 
-    // ===== ОТРИСОВКА ВЕЛОСИПЕДА =====
+    // ===== WELT ROCKET (велосипед) =====
     function drawBike() {
       const s = 1.1;
       const rearX = 0;
@@ -905,15 +836,20 @@
       ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(48, -2); ctx.lineTo(96, -54); ctx.lineTo(35, -58); ctx.stroke();
       ctx.strokeStyle = '#181b20'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(94, -66); ctx.lineTo(frontX, 0); ctx.stroke();
       ctx.fillStyle = '#090a0d'; ctx.beginPath(); ctx.roundRect(20, -72, 26, 7, 3); ctx.fill();
-      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(48, -2, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(48, -2, 8, 0, Math.PI*2); ctx.fill();
     }
 
     function drawBikeAndRider() {
       const v = VEHICLES[vehicleIdx];
+      const isSurron = v.id === 'surron';
+      const isMoto = v.type === 'moto';
+
       const bikeX = viewW * 0.24;
       const roadProf = getRoadProfile(distance);
-      const pivotY = 385 + roadProf.yOffset - (v.type === 'moto' ? 31 : 33);
+      const wheelRadius = isSurron ? 31 : (isMoto ? 34 : 36);
+      const pivotY = 385 + roadProf.yOffset - wheelRadius;
 
+      // Дуга угла
       if (wheelieAngle > 3) {
         ctx.save(); ctx.translate(bikeX, pivotY);
         const startRad = (roadProf.slopeDeg * Math.PI) / 180;
@@ -929,51 +865,47 @@
       const totalTiltRad = ((roadProf.slopeDeg - wheelieAngle) * Math.PI) / 180;
       ctx.rotate(totalTiltRad);
 
-      // Рисуем транспорт в зависимости от типа
-      if (v.id === 'surron') {
+      // Исправленный выбор транспорта
+      if (isSurron) {
         drawSurron();
-      } else if (!v.type === 'moto') {
+      } else if (v.type === 'bike') {
         drawBike();
       } else {
         drawYamaha();
       }
 
       // ===== РАЙДЕР =====
-      const isSurron = v.id === 'surron';
-      const isMoto = v.type === 'moto';
       const hipX = mode === 'manual' ? 22 : (mode === 'flamingo' ? 28 : 34);
-      const hipY = isMoto ? -66 : -74;
-      // На Surron райдер сидит чуть более наклонённо вперёд
-      const leanBack = mode === 'manual' ? 16 : (mode === 'handrag' ? 20 : (isSurron ? 2 : 6));
+      const hipY = isSurron ? -62 : (isMoto ? -66 : -74);
+      const leanBack = mode === 'manual' ? 16 : (mode === 'handrag' ? 20 : 6);
       const shoulderX = hipX + 26 - leanBack;
       const shoulderY = hipY - 38;
       const barX = isSurron ? 98 : 94;
-      const barY = isSurron ? -78 : (isMoto ? -74 : -70);
+      const barY = isSurron ? -80 : (isMoto ? -74 : -70);
 
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 
       if (mode === 'flamingo') {
-        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(hipX + 14, hipY - 12); ctx.lineTo(34, isMoto ? -63 : -71); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(hipX + 14, hipY - 12); ctx.lineTo(34, isMoto ? -59 : -71); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(-22, hipY - 6); ctx.stroke();
         ctx.fillStyle = '#f8fafc'; ctx.fillRect(-30, hipY - 10, 12, 6);
-      } else if (!isMoto && mode !== 'manual') {
+      } else if (v.type === 'bike' && mode !== 'manual') {
         const pedalX = 48 + Math.cos(crankAngle) * 13, pedalY = -2 + Math.sin(crankAngle) * 13;
         const kneeX = (hipX + pedalX) * 0.5 + 14, kneeY = (hipY + pedalY) * 0.5 - 4;
         ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(pedalX, pedalY); ctx.stroke();
         ctx.fillStyle = '#f8fafc'; ctx.fillRect(pedalX - 4, pedalY - 3, 13, 6);
       } else {
-        const pegX = isMoto ? 56 : 48;
-        const pegY = isMoto ? -12 : -2;
+        const pegX = isSurron ? 55 : (isMoto ? 56 : 48);
+        const pegY = isSurron ? -6 : (isMoto ? -12 : -2);
         const kneeX = (hipX + pegX) * 0.5 + 15, kneeY = (hipY + pegY) * 0.5 - 3;
         ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(pegX, pegY); ctx.stroke();
         ctx.fillStyle = '#f8fafc'; ctx.fillRect(pegX - 4, pegY - 3, 13, 6);
       }
 
-      // Торс — на Surron чуть более наклонён вперёд (агрессивная посадка)
-      const torsoLean = mode === 'flamingo' ? -8 : (isSurron ? 4 : 0);
-      ctx.strokeStyle = isMoto ? (isSurron ? '#1a1a1a' : '#2563eb') : '#e11d48';
+      // Торс — Surron в серой футболке, Yamaha в синей, Welt в красной
+      ctx.strokeStyle = isSurron ? '#9ca3af' : (isMoto ? '#2563eb' : '#e11d48');
       ctx.lineWidth = 14;
-      ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shoulderX + torsoLean, shoulderY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shoulderX, shoulderY); ctx.stroke();
 
       ctx.lineWidth = 7;
       if (mode === 'handrag') {
@@ -986,9 +918,8 @@
         ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo((shoulderX + barX) * 0.5, shoulderY + 5); ctx.lineTo(barX, barY); ctx.stroke();
       }
 
-      const headX = shoulderX + 5 + (mode === 'flamingo' ? -5 : 0) + (isSurron ? 3 : 0);
-      const headY = shoulderY - 16;
-      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(headX, headY, 9, 0, Math.PI * 2); ctx.fill();
+      const headX = shoulderX + 5, headY = shoulderY - 16;
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(headX, headY, 9, 0, Math.PI*2); ctx.fill();
       ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(headX, headY - 2, 10.5, Math.PI, 0); ctx.fill();
       ctx.fillStyle = '#38bdf8'; ctx.fillRect(headX + 2, headY - 4, 8, 4);
 
