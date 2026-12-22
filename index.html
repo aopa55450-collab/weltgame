@@ -35,14 +35,26 @@
     .garage {
       display: none; flex-direction: column; align-items: center; gap: 2rem;
       min-height: 100vh; width: 100%; padding: 5rem 2rem 2rem; animation: fadeIn 0.8s ease-out;
+      overflow-y: auto;
+      max-height: 100vh;
     }
     .garage.active { display: flex; }
     .garage__title { font-size: 2.5rem; font-weight: 700; letter-spacing: 0.15em; color: #fff; }
-    .garage__vehicles { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .garage__vehicles { 
+      display: flex; 
+      gap: 2rem; 
+      justify-content: center; 
+      flex-wrap: wrap;
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+      padding: 10px;
+      width: 100%;
+    }
     .vehicle-card {
       position: relative; width: 280px; background: rgba(10, 14, 28, 0.7);
       border: 1px solid rgba(90, 140, 230, 0.25); border-radius: 16px; overflow: hidden;
       cursor: pointer; transition: all 0.3s;
+      flex-shrink: 0;
     }
     .vehicle-card:hover { transform: translateY(-4px); border-color: rgba(110, 165, 255, 0.6); }
     .vehicle-card.selected { border-color: #6eb5ff; box-shadow: 0 0 35px rgba(90, 150, 255, 0.5); }
@@ -624,11 +636,9 @@
 
     function drawWheel(x, y, radius, isMoto, isSurron) {
       ctx.save(); ctx.translate(x, y); ctx.rotate(wheelRotation);
-      // Шина
       ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI*2);
       ctx.fillStyle = '#0a0a0a';
       ctx.fill();
-      // Протектор (шипы для эндуро)
       if (isSurron) {
         ctx.fillStyle = '#1f1f1f';
         for (let i = 0; i < 32; i++) {
@@ -638,12 +648,11 @@
           ctx.fill();
         }
       }
-      // Обод
+      // ИСПРАВЛЕНО: обода черные для всех
       ctx.beginPath(); ctx.arc(0, 0, radius-5, 0, Math.PI*2);
-      ctx.strokeStyle = isSurron ? '#dc2626' : (isMoto ? '#38bdf8' : '#334155');
+      ctx.strokeStyle = '#0a0a0a';
       ctx.lineWidth = 3;
       ctx.stroke();
-      // Спицы
       ctx.strokeStyle = '#94a3b8';
       ctx.lineWidth = 1.2;
       if (isSurron) {
@@ -663,12 +672,10 @@
           ctx.stroke();
         }
       }
-      // Тормозной диск
       ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI*2);
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 2;
       ctx.stroke();
-      // Втулка
       ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI*2);
       ctx.fillStyle = '#222';
       ctx.fill();
@@ -676,28 +683,26 @@
     }
 
     // ===== SURRON ULTRA BEE =====
-    // Система координат: заднее колесо в (0,0), переднее в (124,0)
     function drawSurron() {
       const wheelR = 31;
       const wheelbase = 124;
 
-      // Колёса
       drawWheel(0, 0, wheelR, true, true);
       drawWheel(wheelbase, 0, wheelR, true, true);
 
-      // ===== ЦЕПЬ =====
+      // Цепь
       ctx.strokeStyle = '#8a7a3a';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(55, -20); ctx.lineTo(12, -5); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(55, -14); ctx.lineTo(12, 2); ctx.stroke();
 
-      // ===== ЗАДНИЙ МАЯТНИК =====
+      // Задний маятник
       ctx.strokeStyle = '#0a0a0a';
       ctx.lineWidth = 9;
       ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(55, -15); ctx.stroke();
 
-      // ===== ЭЛЕКТРОМОТОР (центр) =====
+      // Электромотор
       ctx.fillStyle = '#1a1a1a';
       ctx.beginPath(); ctx.arc(55, -20, 17, 0, Math.PI*2); ctx.fill();
       ctx.strokeStyle = '#2a2a2a';
@@ -708,10 +713,9 @@
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath(); ctx.arc(55, -20, 3.5, 0, Math.PI*2); ctx.fill();
 
-      // ===== БАТАРЕЯ (с жёлтыми вставками) =====
+      // Батарея
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath(); ctx.roundRect(42, -58, 50, 30, 4); ctx.fill();
-      // Жёлтые геометрические вставки
       ctx.fillStyle = '#ffd700';
       ctx.beginPath();
       ctx.moveTo(50, -55); ctx.lineTo(72, -55); ctx.lineTo(60, -35); ctx.closePath();
@@ -721,7 +725,7 @@
       ctx.fill();
       ctx.fillRect(45, -40, 10, 4);
 
-      // ===== РАМА =====
+      // Рама
       ctx.strokeStyle = '#0a0a0a';
       ctx.lineWidth = 7;
       ctx.lineCap = 'round';
@@ -730,7 +734,7 @@
       ctx.beginPath(); ctx.moveTo(45, -50); ctx.lineTo(20, -22); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(42, -28); ctx.lineTo(58, -22); ctx.stroke();
 
-      // ===== ЗОЛОТАЯ ВИЛКА =====
+      // Золотая вилка
       ctx.strokeStyle = '#c9a227';
       ctx.lineWidth = 9;
       ctx.lineCap = 'round';
@@ -738,38 +742,36 @@
       ctx.strokeStyle = '#e8c850';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(97, -56); ctx.lineTo(113, -20); ctx.stroke();
-      // Нижняя часть вилки
       ctx.strokeStyle = '#1a1a1a';
       ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(115, -18); ctx.lineTo(wheelbase, 0); ctx.stroke();
 
-      // ===== ПЕРЕДНЕЕ КРЫЛО (острое) =====
+      // ИСПРАВЛЕНО: Переднее крыло ниже и компактнее
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(wheelbase - 22, -22);
-      ctx.quadraticCurveTo(wheelbase - 5, -55, wheelbase + 12, -60);
-      ctx.quadraticCurveTo(wheelbase + 28, -55, wheelbase + 32, -28);
-      ctx.quadraticCurveTo(wheelbase + 18, -32, wheelbase + 4, -35);
-      ctx.quadraticCurveTo(wheelbase - 12, -32, wheelbase - 22, -22);
+      ctx.moveTo(wheelbase - 20, -15);
+      ctx.quadraticCurveTo(wheelbase - 5, -40, wheelbase + 10, -45);
+      ctx.quadraticCurveTo(wheelbase + 25, -40, wheelbase + 28, -20);
+      ctx.quadraticCurveTo(wheelbase + 15, -25, wheelbase + 2, -28);
+      ctx.quadraticCurveTo(wheelbase - 10, -25, wheelbase - 20, -15);
       ctx.closePath();
       ctx.fill();
-      // Жёлтый акцент
       ctx.fillStyle = '#ffd700';
       ctx.beginPath();
-      ctx.moveTo(wheelbase + 3, -50); ctx.lineTo(wheelbase + 13, -50); ctx.lineTo(wheelbase + 10, -42); ctx.closePath();
+      ctx.moveTo(wheelbase + 2, -38); ctx.lineTo(wheelbase + 10, -38); ctx.lineTo(wheelbase + 8, -30); ctx.closePath();
       ctx.fill();
 
-      // ===== ЗАДНЕЕ КРЫЛО (острое, торчит назад) =====
+      // ИСПРАВЛЕНО: Заднее крыло опущено ближе к земле (не висит в воздухе)
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(-28, -18);
-      ctx.quadraticCurveTo(-12, -42, 8, -48);
-      ctx.lineTo(8, -40);
-      ctx.quadraticCurveTo(-12, -38, -22, -16);
+      ctx.moveTo(-25, -10);
+      ctx.quadraticCurveTo(-10, -30, 5, -35);
+      ctx.lineTo(5, -28);
+      ctx.quadraticCurveTo(-10, -25, -20, -8);
       ctx.closePath();
       ctx.fill();
 
-      // ===== СИДЕНЬЕ =====
+      // Сиденье
       ctx.fillStyle = '#1a1a1a';
       ctx.beginPath();
       ctx.moveTo(18, -52);
@@ -779,7 +781,7 @@
       ctx.closePath();
       ctx.fill();
 
-      // ===== РУЛЬ =====
+      // Руль
       ctx.strokeStyle = '#0a0a0a';
       ctx.lineWidth = 5;
       ctx.beginPath(); ctx.moveTo(95, -58); ctx.lineTo(98, -78); ctx.stroke();
@@ -788,11 +790,10 @@
       ctx.fillStyle = '#1a1a1a';
       ctx.fillRect(82, -83, 8, 7);
       ctx.fillRect(110, -83, 8, 7);
-      // Приборка
       ctx.fillStyle = '#2a2a2a';
       ctx.fillRect(92, -85, 12, 6);
 
-      // ===== ПОДНОЖКИ =====
+      // Подножки
       ctx.fillStyle = '#222';
       ctx.fillRect(48, -8, 10, 4);
       ctx.fillRect(62, -8, 10, 4);
@@ -814,14 +815,23 @@
       ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(74, -26); ctx.lineTo(18, -46); ctx.stroke();
       ctx.fillStyle = '#1d4ed8';
       ctx.beginPath(); ctx.moveTo(12, -52); ctx.lineTo(88, -66); ctx.lineTo(96, -46); ctx.lineTo(35, -44); ctx.closePath(); ctx.fill();
+      
+      // ИСПРАВЛЕНО: Задний пластик вытянут назад как на фото (длинный хвост)
       ctx.fillStyle = '#2563eb';
-      ctx.beginPath(); ctx.moveTo(96, -62); ctx.lineTo(132, -52); ctx.lineTo(96, -54); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(96, -62);
+      ctx.lineTo(155, -58); // Вытянут до 155 вместо 132
+      ctx.lineTo(150, -50);
+      ctx.lineTo(96, -54);
+      ctx.closePath();
+      ctx.fill();
+      
       ctx.strokeStyle = '#eab308'; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(94, -70); ctx.lineTo(frontX, 0); ctx.stroke();
       ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.roundRect(22, -64, 48, 9, 4); ctx.fill();
     }
 
-    // ===== WELT ROCKET (велосипед) =====
+    // ===== WELT ROCKET =====
     function drawBike() {
       const s = 1.1;
       const rearX = 0;
@@ -849,7 +859,6 @@
       const wheelRadius = isSurron ? 31 : (isMoto ? 34 : 36);
       const pivotY = 385 + roadProf.yOffset - wheelRadius;
 
-      // Дуга угла
       if (wheelieAngle > 3) {
         ctx.save(); ctx.translate(bikeX, pivotY);
         const startRad = (roadProf.slopeDeg * Math.PI) / 180;
@@ -865,7 +874,6 @@
       const totalTiltRad = ((roadProf.slopeDeg - wheelieAngle) * Math.PI) / 180;
       ctx.rotate(totalTiltRad);
 
-      // Исправленный выбор транспорта
       if (isSurron) {
         drawSurron();
       } else if (v.type === 'bike') {
@@ -874,7 +882,6 @@
         drawYamaha();
       }
 
-      // ===== РАЙДЕР =====
       const hipX = mode === 'manual' ? 22 : (mode === 'flamingo' ? 28 : 34);
       const hipY = isSurron ? -62 : (isMoto ? -66 : -74);
       const leanBack = mode === 'manual' ? 16 : (mode === 'handrag' ? 20 : 6);
@@ -902,7 +909,6 @@
         ctx.fillStyle = '#f8fafc'; ctx.fillRect(pegX - 4, pegY - 3, 13, 6);
       }
 
-      // Торс — Surron в серой футболке, Yamaha в синей, Welt в красной
       ctx.strokeStyle = isSurron ? '#9ca3af' : (isMoto ? '#2563eb' : '#e11d48');
       ctx.lineWidth = 14;
       ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shoulderX, shoulderY); ctx.stroke();
