@@ -176,29 +176,30 @@
       padding: 1px 5px; font-family: monospace; font-size: 10px; color: #cbd5e1;
     }
 
-    /* ===== МОБИЛЬНЫЕ КНОПКИ — СКРЫТЫ ПО УМОЛЧАНИЮ ===== */
+    /* ===== МОБИЛЬНЫЙ ИНТЕРФЕЙС (ИСПРАВЛЕННЫЙ) ===== */
+
+    /* Кнопки Gas/Brake */
     .mobile-controls {
       display: none;
       position: fixed;
       bottom: 20px;
-      left: 20px;
-      right: 260px;
+      left: 0;
+      right: 0;
       padding: 0 20px;
       z-index: 40;
       pointer-events: none;
       justify-content: space-between;
       align-items: flex-end;
     }
-    /* Показываем только когда игра активна И режим телефон */
     body.game-active.touch-mode .mobile-controls { display: flex; }
 
     .mobile-btn {
-      width: 110px;
-      height: 110px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
-      border: 3px solid;
+      border: 4px solid;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 20px;
       cursor: pointer;
       touch-action: none;
       pointer-events: auto;
@@ -207,70 +208,88 @@
       justify-content: center;
       color: #fff;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       transition: transform 0.1s;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
     }
-    .mobile-btn:active, .mobile-btn.pressed { transform: scale(0.92); }
-    .mobile-btn.gas {
-      background: rgba(46, 204, 113, 0.35);
-      border-color: rgba(46, 204, 113, 0.9);
-    }
-    .mobile-btn.gas.pressed { background: rgba(46, 204, 113, 0.85); }
-    .mobile-btn.brake {
-      background: rgba(231, 76, 60, 0.35);
-      border-color: rgba(231, 76, 60, 0.9);
-    }
-    .mobile-btn.brake.pressed { background: rgba(231, 76, 60, 0.85); }
+    .mobile-btn:active, .mobile-btn.pressed { transform: scale(0.9); opacity: 0.8; }
+    .mobile-btn.gas { border-color: #2ecc71; color: #2ecc71; }
+    .mobile-btn.brake { border-color: #e74c3c; color: #e74c3c; }
 
-    .mobile-tricks {
+    /* Верхняя панель трюков */
+    .mobile-tricks-bar {
       display: none;
       position: fixed;
-      bottom: 150px;
-      right: 260px;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 40;
       pointer-events: none;
-      flex-direction: column;
-      gap: 6px;
+      flex-direction: row;
+      gap: 8px;
+      background: rgba(10, 14, 28, 0.6);
+      padding: 8px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
     }
-    body.game-active.touch-mode .mobile-tricks { display: flex; }
+    body.game-active.touch-mode .mobile-tricks-bar { display: flex; }
 
-    .mobile-trick-btn {
-      width: 56px;
-      height: 56px;
+    .mobile-trick-btn-small {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 2px solid rgba(110, 181, 255, 0.5);
-      background: rgba(10, 14, 28, 0.7);
+      border: 2px solid rgba(110, 181, 255, 0.4);
+      background: rgba(20, 25, 40, 0.8);
       color: #cbd5e1;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       pointer-events: auto;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      line-height: 1.1;
+      transition: all 0.1s;
     }
-    .mobile-trick-btn .tk { font-size: 14px; font-weight: 800; color: #6eb5ff; }
-    .mobile-trick-btn.active {
-      background: rgba(110, 181, 255, 0.3);
-      border-color: #6eb5ff;
-      color: #fff;
+    .mobile-trick-btn-small.active {
+      background: #6eb5ff;
+      color: #0f172a;
+      border-color: #fff;
+      transform: scale(1.1);
+      box-shadow: 0 0 10px rgba(110, 181, 255, 0.5);
     }
+    .mobile-trick-btn-small:active { transform: scale(0.9); }
 
+    /* Мини-телеметрия для телефона */
+    .mini-telemetry {
+      display: none;
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 39;
+      background: rgba(0,0,0,0.5);
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 12px;
+      pointer-events: none;
+    }
+    body.game-active.touch-mode .mini-telemetry { display: flex; }
+
+    /* Скрываем боковую панель на телефоне во время игры */
     @media (max-width: 768px) {
-      .game-layout.active { flex-direction: column; }
-      .side-panel {
-        width: 100%; min-width: 100%; height: auto; max-height: 40vh;
-        border-left: none; border-top: 1px solid rgba(90, 140, 230, 0.2);
-        flex-direction: row; flex-wrap: wrap; padding: 8px;
+      body.game-active .side-panel {
+        display: none !important;
       }
-      .panel-section { flex: 1; min-width: 140px; }
-      .menu__title { font-size: 2rem; }
-      .btn { width: 160px; height: 160px; font-size: 1.2rem; }
-      body.game-active.touch-mode .mobile-controls { right: 20px; }
-      body.game-active.touch-mode .mobile-tricks { right: 20px; bottom: 180px; }
+      .mobile-controls {
+        right: 20px; /* На телефоне кнопки по краям */
+      }
+    }
+    
+    /* Для ПК оставляем как было */
+    @media (min-width: 769px) {
+      .mobile-tricks-bar { display: none !important; }
+      .mini-telemetry { display: none !important; }
     }
   </style>
 </head>
@@ -393,17 +412,22 @@
     </aside>
   </div>
 
-  <div class="mobile-controls" id="mobileControls">
-    <button class="mobile-btn brake" id="mobileBrake">✋<br>Тормоз</button>
-    <button class="mobile-btn gas" id="mobileGas">⚡<br>Газ</button>
+  <!-- НОВЫЕ МОБИЛЬНЫЕ КНОПКИ -->
+  <div class="mobile-tricks-bar" id="mobileTricksBar">
+    <button class="mobile-trick-btn-small" data-mode="none">1</button>
+    <button class="mobile-trick-btn-small" data-mode="wheelie">2</button>
+    <button class="mobile-trick-btn-small" data-mode="handrag">3</button>
+    <button class="mobile-trick-btn-small" data-mode="manual" id="mobManual">4</button>
+    <button class="mobile-trick-btn-small" data-mode="flamingo">5</button>
   </div>
 
-  <div class="mobile-tricks" id="mobileTricks">
-    <button class="mobile-trick-btn" data-mode="none"><span class="tk">1</span>—</button>
-    <button class="mobile-trick-btn" data-mode="wheelie"><span class="tk">2</span>Вил</button>
-    <button class="mobile-trick-btn" data-mode="handrag"><span class="tk">3</span>Хен</button>
-    <button class="mobile-trick-btn" data-mode="manual" id="mobileManual"><span class="tk">4</span>Мэн</button>
-    <button class="mobile-trick-btn" data-mode="flamingo"><span class="tk">5</span>Фла</button>
+  <div class="mobile-controls" id="mobileControls">
+    <button class="mobile-btn brake" id="mobileBrake">🛑</button>
+    <button class="mobile-btn gas" id="mobileGas">⚡</button>
+  </div>
+
+  <div class="mini-telemetry" id="miniTelemetry">
+    <span id="miniSpeed">0 км/ч</span> | <span id="miniAngle">0°</span>
   </div>
 
   <script>
@@ -426,7 +450,6 @@
 
     let controlMode = localStorage.getItem('controlMode') || 'pc';
 
-    // Обновляет UI настроек (подсветка кнопок, текст в панели)
     function applyControlMode() {
       const isTouch = controlMode === 'touch';
       document.getElementById('sideButtonsSection').style.display = isTouch ? 'block' : 'none';
@@ -435,14 +458,15 @@
 
       document.getElementById('settingPC').classList.toggle('active', !isTouch);
       document.getElementById('settingTouch').classList.toggle('active', isTouch);
+      
+      // Показываем/скрываем мобильные элементы
+      document.getElementById('mobileTricksBar').style.display = isTouch ? 'flex' : 'none';
+      document.getElementById('miniTelemetry').style.display = isTouch ? 'flex' : 'none';
 
-      // Обновляем класс на body для показа мобильных кнопок
       document.body.classList.toggle('touch-mode', isTouch);
-
       localStorage.setItem('controlMode', controlMode);
     }
 
-    // Показывает/скрывает мобильные кнопки в зависимости от того, запущена ли игра
     function updateMobileButtonsVisibility() {
       document.body.classList.toggle('game-active', isRunning);
     }
@@ -560,11 +584,16 @@
 
       cars.forEach(car => { car.x -= (car.speed/3.6 + speedMs)*14*dt; if (car.x<-180) car.x = viewW+200+Math.random()*350; });
 
+      // Обновляем телеметрию
       document.getElementById('speedVal').textContent = speed.toFixed(1);
       document.getElementById('angleVal').textContent = Math.round(wheelieAngle)+'°';
       document.getElementById('bridgeVal').textContent = road.distToBridge===0?'На мосту':road.distToBridge+'м';
       const tn = {none:'—', wheelie:'Вилли', manual:'Мэнуал', handrag:'Хендраг', flamingo:'Фламинго'};
       document.getElementById('trickVal').textContent = tn[mode]||'—';
+      
+      // Обновляем мини-телеметрию для телефона
+      document.getElementById('miniSpeed').textContent = speed.toFixed(1) + ' км/ч';
+      document.getElementById('miniAngle').textContent = Math.round(wheelieAngle) + '°';
     }
 
     function drawWindows(bx, by, bw, bh) {
@@ -786,15 +815,15 @@
     }
 
     const trickButtons = Array.from(document.querySelectorAll('.trick-btn'));
-    const mobileTrickButtons = Array.from(document.querySelectorAll('.mobile-trick-btn'));
+    const mobileTrickButtonsSmall = Array.from(document.querySelectorAll('.mobile-trick-btn-small'));
     const btnManual = document.getElementById('btnManual');
-    const mobileManual = document.getElementById('mobileManual');
+    const mobManual = document.getElementById('mobManual');
 
     function updateVehicleUI() {
       const v = VEHICLES[vehicleIdx];
       document.getElementById('vehicleName').textContent = v.name;
       btnManual.disabled = !v.allowManual;
-      if (mobileManual) mobileManual.disabled = !v.allowManual;
+      if (mobManual) mobManual.disabled = !v.allowManual;
       if (!v.allowManual && mode==='manual') setMode('wheelie');
     }
 
@@ -803,12 +832,12 @@
       if (m==='manual' && !v.allowManual) return;
       mode = m;
       trickButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode===mode));
-      mobileTrickButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode===mode));
+      mobileTrickButtonsSmall.forEach(btn => btn.classList.toggle('active', btn.dataset.mode===mode));
       if (mode!=='none' && wheelieAngle<12 && speed>4) wheelieAngle = 15;
     }
 
     trickButtons.forEach(btn => btn.addEventListener('pointerdown', e => { e.preventDefault(); if(isCrashed)return; setMode(btn.dataset.mode); }));
-    mobileTrickButtons.forEach(btn => btn.addEventListener('pointerdown', e => { e.preventDefault(); if(isCrashed)return; setMode(btn.dataset.mode); }));
+    mobileTrickButtonsSmall.forEach(btn => btn.addEventListener('pointerdown', e => { e.preventDefault(); if(isCrashed)return; setMode(btn.dataset.mode); }));
 
     const mainMenu=document.getElementById('mainMenu'), garageScreen=document.getElementById('garageScreen'), gameLayout=document.getElementById('gameLayout');
     document.querySelector('[data-action="play"]').addEventListener('click', () => {
@@ -819,7 +848,7 @@
       resizeCanvas();
       updateVehicleUI();
       applyControlMode();
-      updateMobileButtonsVisibility(); // ← показываем мобильные кнопки
+      updateMobileButtonsVisibility();
     });
     document.querySelector('[data-action="garage"]').addEventListener('click', () => { mainMenu.style.display='none'; garageScreen.classList.add('active'); updateSelectedCard(); });
     document.getElementById('backBtn').addEventListener('click', () => { garageScreen.classList.remove('active'); mainMenu.style.display='flex'; });
@@ -834,7 +863,7 @@
     document.getElementById('toMenuBtn').addEventListener('click', () => {
       isRunning=false; isPaused=false;
       gameLayout.classList.remove('active');
-      updateMobileButtonsVisibility(); // ← скрываем мобильные кнопки
+      updateMobileButtonsVisibility();
       mainMenu.style.display='flex';
       document.getElementById('settingsBtn').classList.remove('hidden');
     });
