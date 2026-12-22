@@ -696,40 +696,40 @@
       ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(115, -18); ctx.lineTo(wheelbase, 0); ctx.stroke();
 
-      // ✅ ПЕРЕДНЕЕ КРЫЛО — НАД колесом (y от -30 до -55)
-      // Колесо радиус 31, центр в (124,0). Крыло должно быть выше -31
+      // ✅ ПЕРЕДНЕЕ КРЫЛО — НАД передним колесом (центр x=124, радиус 31)
+      // Крыло от x=96 до x=152, y от -30 до -55
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(wheelbase - 28, -32);
-      ctx.quadraticCurveTo(wheelbase - 10, -55, wheelbase + 5, -58);
-      ctx.quadraticCurveTo(wheelbase + 25, -55, wheelbase + 30, -32);
-      ctx.quadraticCurveTo(wheelbase + 15, -40, wheelbase, -42);
-      ctx.quadraticCurveTo(wheelbase - 15, -40, wheelbase - 28, -32);
+      ctx.moveTo(96, -30);
+      ctx.quadraticCurveTo(110, -55, 124, -58);
+      ctx.quadraticCurveTo(140, -55, 152, -30);
+      ctx.quadraticCurveTo(138, -38, 124, -40);
+      ctx.quadraticCurveTo(110, -38, 96, -30);
       ctx.closePath();
       ctx.fill();
       // Жёлтый акцент
       ctx.fillStyle = '#ffd700';
       ctx.beginPath();
-      ctx.moveTo(wheelbase + 2, -50); ctx.lineTo(wheelbase + 12, -50); ctx.lineTo(wheelbase + 10, -42); ctx.closePath();
+      ctx.moveTo(122, -50); ctx.lineTo(132, -50); ctx.lineTo(130, -42); ctx.closePath();
       ctx.fill();
 
-      // ✅ ЗАДНЕЕ КРЫЛО — НАД колесом (y от -25 до -48), не в воздухе
-      // Колесо радиус 31, центр в (0,0). Крыло должно быть выше -31
+      // ✅ ЗАДНЕЕ КРЫЛО — НАД задним колесом (центр x=0, радиус 31)
+      // Крыло от x=-25 до x=20, y от -28 до -48. НЕ уходит влево за колесо!
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(-35, -28);
-      ctx.quadraticCurveTo(-25, -48, -8, -50);
-      ctx.lineTo(10, -48);
-      ctx.lineTo(10, -40);
-      ctx.quadraticCurveTo(-10, -42, -22, -30);
-      ctx.lineTo(-35, -28);
+      ctx.moveTo(-22, -28);
+      ctx.quadraticCurveTo(-10, -48, 5, -50);
+      ctx.lineTo(20, -48);
+      ctx.lineTo(20, -40);
+      ctx.quadraticCurveTo(0, -42, -15, -30);
+      ctx.lineTo(-22, -28);
       ctx.closePath();
       ctx.fill();
-      // Острый кончик назад
+      // Острый кончик назад (но не слишком далеко)
       ctx.beginPath();
-      ctx.moveTo(-35, -28);
-      ctx.lineTo(-50, -26);
-      ctx.lineTo(-45, -32);
+      ctx.moveTo(-22, -28);
+      ctx.lineTo(-32, -26);
+      ctx.lineTo(-28, -32);
       ctx.closePath();
       ctx.fill();
 
@@ -785,8 +785,7 @@
       ctx.fillStyle = '#1d4ed8';
       ctx.beginPath(); ctx.moveTo(12, -52); ctx.lineTo(88, -66); ctx.lineTo(96, -46); ctx.lineTo(35, -44); ctx.closePath(); ctx.fill();
       
-      // ✅ ЗАДНИЙ ПЛАСТИК (длинный хвост как на фото YZ450F с красным кругом)
-      // Тянется от сиденья далеко назад, с номерной табличкой
+      // ✅ ЗАДНИЙ ПЛАСТИК (длинный хвост)
       ctx.fillStyle = '#2563eb';
       ctx.beginPath();
       ctx.moveTo(88, -66);
@@ -819,21 +818,28 @@
       ctx.closePath();
       ctx.fill();
       
-      // Номерная табличка на хвосте (белый прямоугольник)
+      // Номерная табличка на хвосте
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
       ctx.roundRect(140, -64, 18, 10, 2);
       ctx.fill();
       
-      // ✅ ПЕРЕДНЕЕ КРЫЛО (чёрное, над передним колесом)
-      // Колесо радиус ~33.6, центр в (frontX, 0). Крыло должно быть выше -33
+      // ✅ ЗАДНЕЕ ЧЁРНОЕ КРЫЛО НАД ЗАДНИМ КОЛЕСОМ
+      // Колесо радиус ~33.6, центр в (0,0). Крыло от x=-30 до x=15, y от -28 до -50
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
-      ctx.moveTo(frontX - 30, -32);
-      ctx.quadraticCurveTo(frontX - 10, -55, frontX + 5, -58);
-      ctx.quadraticCurveTo(frontX + 25, -55, frontX + 32, -32);
-      ctx.quadraticCurveTo(frontX + 15, -40, frontX, -42);
-      ctx.quadraticCurveTo(frontX - 15, -40, frontX - 30, -32);
+      ctx.moveTo(-30, -28);
+      ctx.quadraticCurveTo(-15, -50, 0, -52);
+      ctx.quadraticCurveTo(15, -50, 20, -30);
+      ctx.quadraticCurveTo(5, -38, 0, -40);
+      ctx.quadraticCurveTo(-15, -38, -30, -28);
+      ctx.closePath();
+      ctx.fill();
+      // Острый кончик назад
+      ctx.beginPath();
+      ctx.moveTo(-30, -28);
+      ctx.lineTo(-42, -26);
+      ctx.lineTo(-38, -32);
       ctx.closePath();
       ctx.fill();
       
