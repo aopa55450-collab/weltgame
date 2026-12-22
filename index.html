@@ -640,19 +640,16 @@
       drawWheel(0, 0, wheelR, true, true);
       drawWheel(wheelbase, 0, wheelR, true, true);
 
-      // Цепь
       ctx.strokeStyle = '#8a7a3a';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(55, -20); ctx.lineTo(12, -5); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(55, -14); ctx.lineTo(12, 2); ctx.stroke();
 
-      // Задний маятник
       ctx.strokeStyle = '#0a0a0a';
       ctx.lineWidth = 9;
       ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(55, -15); ctx.stroke();
 
-      // Электромотор
       ctx.fillStyle = '#1a1a1a';
       ctx.beginPath(); ctx.arc(55, -20, 17, 0, Math.PI*2); ctx.fill();
       ctx.strokeStyle = '#2a2a2a';
@@ -663,7 +660,6 @@
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath(); ctx.arc(55, -20, 3.5, 0, Math.PI*2); ctx.fill();
 
-      // Батарея
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath(); ctx.roundRect(42, -58, 50, 30, 4); ctx.fill();
       ctx.fillStyle = '#ffd700';
@@ -675,7 +671,6 @@
       ctx.fill();
       ctx.fillRect(45, -40, 10, 4);
 
-      // Рама
       ctx.strokeStyle = '#0a0a0a';
       ctx.lineWidth = 7;
       ctx.lineCap = 'round';
@@ -684,7 +679,6 @@
       ctx.beginPath(); ctx.moveTo(45, -50); ctx.lineTo(20, -22); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(42, -28); ctx.lineTo(58, -22); ctx.stroke();
 
-      // Золотая вилка
       ctx.strokeStyle = '#c9a227';
       ctx.lineWidth = 9;
       ctx.lineCap = 'round';
@@ -696,8 +690,7 @@
       ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(115, -18); ctx.lineTo(wheelbase, 0); ctx.stroke();
 
-      // ✅ ПЕРЕДНЕЕ КРЫЛО — НАД передним колесом (центр x=124, радиус 31)
-      // Крыло от x=96 до x=152, y от -30 до -55
+      // Переднее крыло Surron — над колесом
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
       ctx.moveTo(96, -30);
@@ -707,14 +700,12 @@
       ctx.quadraticCurveTo(110, -38, 96, -30);
       ctx.closePath();
       ctx.fill();
-      // Жёлтый акцент
       ctx.fillStyle = '#ffd700';
       ctx.beginPath();
       ctx.moveTo(122, -50); ctx.lineTo(132, -50); ctx.lineTo(130, -42); ctx.closePath();
       ctx.fill();
 
-      // ✅ ЗАДНЕЕ КРЫЛО — НАД задним колесом (центр x=0, радиус 31)
-      // Крыло от x=-25 до x=20, y от -28 до -48. НЕ уходит влево за колесо!
+      // Заднее крыло Surron — над колесом, правее
       ctx.fillStyle = '#0a0a0a';
       ctx.beginPath();
       ctx.moveTo(-22, -28);
@@ -725,7 +716,6 @@
       ctx.lineTo(-22, -28);
       ctx.closePath();
       ctx.fill();
-      // Острый кончик назад (но не слишком далеко)
       ctx.beginPath();
       ctx.moveTo(-22, -28);
       ctx.lineTo(-32, -26);
@@ -733,7 +723,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Сиденье
       ctx.fillStyle = '#1a1a1a';
       ctx.beginPath();
       ctx.moveTo(18, -52);
@@ -743,7 +732,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Руль
       ctx.strokeStyle = '#0a0a0a';
       ctx.lineWidth = 5;
       ctx.beginPath(); ctx.moveTo(95, -58); ctx.lineTo(98, -78); ctx.stroke();
@@ -755,7 +743,6 @@
       ctx.fillStyle = '#2a2a2a';
       ctx.fillRect(92, -85, 12, 6);
 
-      // Подножки
       ctx.fillStyle = '#222';
       ctx.fillRect(48, -8, 10, 4);
       ctx.fillRect(62, -8, 10, 4);
@@ -771,77 +758,63 @@
       drawWheel(rearX, 0, wheelR, true, false);
       drawWheel(frontX, 0, wheelR, true, false);
 
-      // Маятник/рама нижняя
       ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 6; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(52, -8); ctx.lineTo(92, -62); ctx.stroke();
       
-      // Мотор/блок
       ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.roundRect(45, -36, 34, 28, 5); ctx.fill();
       
-      // Подножка/рама
       ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(74, -26); ctx.lineTo(18, -46); ctx.stroke();
       
       // Основной синий пластик (бак + боковина)
       ctx.fillStyle = '#1d4ed8';
       ctx.beginPath(); ctx.moveTo(12, -52); ctx.lineTo(88, -66); ctx.lineTo(96, -46); ctx.lineTo(35, -44); ctx.closePath(); ctx.fill();
       
-      // ✅ ЗАДНИЙ ПЛАСТИК (длинный хвост)
+      // ✅ ЗАДНЕЕ КРЫЛО — ПРЯМОЕ И СИНЕЕ (горизонтальная планка над задним колесом, тянется назад)
       ctx.fillStyle = '#2563eb';
       ctx.beginPath();
-      ctx.moveTo(88, -66);
-      ctx.lineTo(165, -62);
-      ctx.lineTo(170, -55);
-      ctx.lineTo(160, -50);
-      ctx.lineTo(96, -54);
+      ctx.moveTo(-38, -40);
+      ctx.lineTo(18, -40);
+      ctx.lineTo(18, -48);
+      ctx.lineTo(-38, -48);
       ctx.closePath();
       ctx.fill();
-      
-      // Обводка хвоста
+      // Обводка
       ctx.strokeStyle = '#1e3a8a';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(88, -66);
-      ctx.lineTo(165, -62);
-      ctx.lineTo(170, -55);
-      ctx.lineTo(160, -50);
-      ctx.lineTo(96, -54);
+      ctx.moveTo(-38, -40);
+      ctx.lineTo(18, -40);
+      ctx.lineTo(18, -48);
+      ctx.lineTo(-38, -48);
       ctx.closePath();
       ctx.stroke();
-      
-      // Жёлтая полоса на хвосте
-      ctx.fillStyle = '#eab308';
+      // Острый кончик хвоста
+      ctx.fillStyle = '#2563eb';
       ctx.beginPath();
-      ctx.moveTo(130, -60);
-      ctx.lineTo(155, -58);
-      ctx.lineTo(152, -54);
-      ctx.lineTo(128, -56);
+      ctx.moveTo(-38, -48);
+      ctx.lineTo(-48, -44);
+      ctx.lineTo(-38, -40);
       ctx.closePath();
       ctx.fill();
       
-      // Номерная табличка на хвосте
-      ctx.fillStyle = '#f8fafc';
+      // ✅ ПЕРЕДНЕЕ КРЫЛО — СИНЕЕ, СЛЕГКА ИЗОГНУТОЕ (дуга над передним колесом)
+      ctx.fillStyle = '#1d4ed8';
       ctx.beginPath();
-      ctx.roundRect(140, -64, 18, 10, 2);
-      ctx.fill();
-      
-      // ✅ ЗАДНЕЕ ЧЁРНОЕ КРЫЛО НАД ЗАДНИМ КОЛЕСОМ
-      // Колесо радиус ~33.6, центр в (0,0). Крыло от x=-30 до x=15, y от -28 до -50
-      ctx.fillStyle = '#0a0a0a';
-      ctx.beginPath();
-      ctx.moveTo(-30, -28);
-      ctx.quadraticCurveTo(-15, -50, 0, -52);
-      ctx.quadraticCurveTo(15, -50, 20, -30);
-      ctx.quadraticCurveTo(5, -38, 0, -40);
-      ctx.quadraticCurveTo(-15, -38, -30, -28);
+      ctx.moveTo(frontX - 32, -28);
+      ctx.quadraticCurveTo(frontX - 16, -42, frontX, -44);
+      ctx.quadraticCurveTo(frontX + 16, -42, frontX + 30, -28);
+      ctx.quadraticCurveTo(frontX + 14, -34, frontX, -36);
+      ctx.quadraticCurveTo(frontX - 14, -34, frontX - 32, -28);
       ctx.closePath();
       ctx.fill();
-      // Острый кончик назад
+      // Обводка переднего крыла
+      ctx.strokeStyle = '#1e3a8a';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(-30, -28);
-      ctx.lineTo(-42, -26);
-      ctx.lineTo(-38, -32);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(frontX - 32, -28);
+      ctx.quadraticCurveTo(frontX - 16, -42, frontX, -44);
+      ctx.quadraticCurveTo(frontX + 16, -42, frontX + 30, -28);
+      ctx.stroke();
       
       // Передняя вилка (золотая)
       ctx.strokeStyle = '#eab308'; ctx.lineWidth = 6;
